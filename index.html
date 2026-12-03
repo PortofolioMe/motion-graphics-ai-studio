@@ -1,19 +1,505 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motion Graphics AI Studio</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motion Graphics AI Studio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0e14;color:#e8edf5;font-family:Arial,sans-serif}.app{max-width:1200px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b37;padding-bottom:20px}.logo{font-size:22px;font-weight:bold}.logo span{color:#8b7cff}.tag{color:#9ba8ba;font-size:12px}nav{display:flex;gap:10px;margin:24px 0;flex-wrap:wrap}button{cursor:pointer;border:1px solid #30394a;background:#171d28;color:white;border-radius:10px;padding:12px 16px}button.active,button.primary{background:#7865f8;border-color:#7865f8}.hero{padding:28px 0}.hero h1{font-size:34px;margin:0 0 10px}.hero p{color:#9ba8ba;line-height:1.6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:#131924;border:1px solid #252e3d;border-radius:16px;padding:22px}.card h2{font-size:18px;margin-top:0}label{display:block;margin:16px 0 8px;color:#b9c3d2;font-size:14px}select,input,textarea{width:100%;background:#0c1119;color:white;border:1px solid #30394a;padding:12px;border-radius:10px;font-size:14px}textarea{min-height:100px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.status{color:#8b7cff;font-size:13px;margin-top:14px}.output{white-space:pre-wrap;line-height:1.8;color:#cbd5e1}footer{color:#69778a;text-align:center;padding:30px;font-size:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}.app{padding:16px}.hero h1{font-size:27px}}
-</style></head><body><div class="app"><header><div><div class="logo">MOTION<span>GRAPHICS</span> AI</div><div class="tag">AI CONTENT STUDIO</div></div><div class="tag">VERSION 1.0</div></header>
-<nav><button class="active" onclick="showTab('studio',this)">Studio</button><button onclick="showTab('history',this)">Project</button><button onclick="showTab('about',this)">About</button></nav>
-<section id="studio"><div class="hero"><h1>AI Motion Graphics Studio</h1><p>Temukan ide, buat naskah, dan rancang scene motion graphics 2D untuk konten sejarah maupun motivasi.</p></div><div class="grid">
-<div class="card"><h2>01. Content Configuration</h2><label>Kategori Konten</label><select id="category"><option value="sejarah">Sejarah</option><option value="motivasi">Motivasi Hidup</option><option value="campuran">Campuran</option></select><label>Bahasa</label><select id="language"><option>Bahasa Indonesia</option><option>English</option></select><label>Target Durasi</label><select id="duration"><option value="65">65 detik (5 scene)</option><option value="130">130 detik (10 scene)</option><option value="195">195 detik (15 scene)</option><option value="260">260 detik (20 scene)</option><option value="custom">Custom</option></select><label>Jumlah Ide Judul</label><select id="titleCount"><option>5</option><option>10</option><option>15</option><option>20</option></select><label>Gaya Visual</label><select id="visual"><option>Modern 2D Motion Graphics</option><option>Minimalist 2D Infographic</option><option>Cinematic 2D Documentary</option><option>Dark UI Motion Graphics</option><option>Flat Vector Animation</option></select></div>
-<div class="card"><h2>02. Trend Research</h2><label>Topik atau kata kunci (opsional)</label><textarea id="topic" placeholder="Kosongkan untuk ide otomatis. Contoh: Kerajaan Majapahit, kegagalan, disiplin..."></textarea><label>Target Platform</label><select id="platform"><option>TikTok</option><option>YouTube Shorts</option><option>Instagram Reels</option><option>YouTube</option></select><label>Fokus konten</label><select id="focus"><option>Potensi viral dan engagement</option><option>Informasi dan edukasi</option><option>Storytelling emosional</option><option>Inspirasi dan motivasi</option></select><div class="actions"><button class="primary" onclick="prepare()">Generate Content</button><button onclick="resetForm()">Reset</button></div><div id="status" class="status">AI belum terhubung. Dashboard siap dikonfigurasi.</div></div>
-<div class="card full"><h2>03. AI Output</h2><div id="output" class="output">Hasil generate akan muncul di area ini setelah sistem AI terhubung.</div><div class="actions"><button onclick="copyOutput()">Copy Output</button><button onclick="downloadOutput()">Download TXT</button></div></div></div></section>
-<section id="history" style="display:none"><div class="hero"><h1>Project</h1><p>Area pengelolaan proyek akan dikembangkan pada tahap berikutnya.</p></div><div class="card"><h2>Project History</h2><div class="output">Penyimpanan proyek akan diaktifkan pada tahap pengembangan selanjutnya.</div></div></section>
-<section id="about" style="display:none"><div class="hero"><h1>About Studio</h1><p>Motion Graphics AI Studio dirancang untuk membantu kreator mengembangkan konten sejarah dan motivasi berbasis AI.</p></div><div class="card"><h2>Production Workflow</h2><div class="output">Trend Analysis → Title Generator → Script → Scene Breakdown → Visual Prompt → Production</div></div></section><footer>Motion Graphics AI Studio • AI Content Workflow</footer></div>
+:root {
+  --bg:#080d18;
+  --panel:#111a2b;
+  --panel2:#172238;
+  --border:#263550;
+  --text:#edf3ff;
+  --muted:#9aaac3;
+  --accent:#7c5cff;
+  --accent2:#19c6b4;
+  --danger:#ff6b75;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+}
+header {
+  padding:25px 7%;
+  border-bottom:1px solid var(--border);
+  background:#0c1424;
+}
+header h1 { margin:0; font-size:25px; }
+header p { color:var(--muted); margin:8px 0 0; }
+main { max-width:1100px; margin:30px auto; padding:0 20px; }
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:20px;
+}
+h2 { margin-top:0; font-size:19px; }
+label {
+  display:block;
+  color:#cbd7ec;
+  margin:17px 0 8px;
+  font-size:14px;
+}
+input,select,textarea {
+  width:100%;
+  background:#0a1220;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:13px;
+  font-size:14px;
+}
+textarea { min-height:85px; resize:vertical; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+button {
+  border:0;
+  border-radius:8px;
+  padding:13px 18px;
+  font-weight:bold;
+  cursor:pointer;
+  color:white;
+  background:var(--accent);
+  margin-top:20px;
+}
+button:disabled { opacity:.5; cursor:wait; }
+button.secondary { background:#263550; }
+button.green { background:#087f73; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; }
+.note {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin-top:15px;
+}
+#status {
+  display:none;
+  padding:14px;
+  border-radius:8px;
+  background:#172238;
+  margin-top:18px;
+  line-height:1.5;
+}
+#output { display:none; }
+.scene {
+  border:1px solid var(--border);
+  background:#0c1424;
+  border-radius:10px;
+  padding:18px;
+  margin:14px 0;
+}
+.scene h3 { color:#a995ff; margin-top:0; }
+.scene p { line-height:1.6; font-size:14px; }
+.scene strong { color:#b8c9e8; }
+pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#0a1220;
+  padding:15px;
+  border-radius:8px;
+  font-size:12px;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:30px;
+  font-size:12px;
+}
+@media(max-width:650px) {
+  .grid { grid-template-columns:1fr; }
+  header { padding:22px; }
+  .panel { padding:17px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>Motion Graphics AI Studio</h1>
+  <p>AI Content Research · Script Generator · 2D Motion Graphics</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>01. Pengaturan Konten</h2>
+
+    <label>Topik atau kata kunci (boleh dikosongkan)</label>
+    <input id="topic" placeholder="Contoh: Kerajaan Majapahit, motivasi hidup, sejarah dunia">
+
+    <div class="grid">
+      <div>
+        <label>Kategori konten</label>
+        <select id="category">
+          <option value="Campuran">Campuran</option>
+          <option value="Sejarah">Sejarah</option>
+          <option value="Motivasi kehidupan">Motivasi kehidupan</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Bahasa</label>
+        <select id="language">
+          <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+          <option value="English">English</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Platform</label>
+        <select id="platform">
+          <option>TikTok</option>
+          <option>YouTube Shorts</option>
+          <option>Instagram Reels</option>
+          <option>YouTube</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Durasi total video</label>
+        <select id="duration">
+          <option value="65">65 detik (5 scene)</option>
+          <option value="130">130 detik (10 scene)</option>
+          <option value="195">195 detik (15 scene)</option>
+          <option value="260">260 detik (20 scene)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Jumlah ide judul</label>
+        <select id="titleCount">
+          <option value="5">5 judul</option>
+          <option value="10">10 judul</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Gaya visual</label>
+        <select id="visualStyle">
+          <option>Modern 2D Motion Graphics</option>
+          <option>Minimalist 2D Infographic</option>
+          <option>Cinematic 2D Documentary</option>
+          <option>Dark UI Motion Graphics</option>
+          <option>Flat Vector Animation</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Catatan tambahan (opsional)</label>
+    <textarea id="extra" placeholder="Contoh: Buat pembukaan yang menarik, alur cerita dramatis, dan penutup yang kuat."></textarea>
+
+    <button id="generateBtn" onclick="generateContent()">GENERATE KONTEN DENGAN AI</button>
+
+    <div id="status"></div>
+
+    <p class="note">
+      Setiap scene berdurasi tepat 13 detik. AI akan membuat ide judul, ringkasan,
+      naskah, teks layar, prompt visual, arahan animasi, transisi, dan efek suara.
+      Analisis tren real-time belum terhubung pada versi ini.
+    </p>
+  </section>
+
+  <section class="panel" id="output">
+    <h2>02. Hasil Generasi AI</h2>
+    <div id="result"></div>
+
+    <div class="actions">
+      <button class="secondary" onclick="copyOutput()">SALIN HASIL</button>
+      <button class="green" onclick="downloadTXT()">DOWNLOAD TXT</button>
+      <button class="secondary" onclick="downloadJSON()">DOWNLOAD JSON</button>
+    </div>
+  </section>
+</main>
+
+<footer>Motion Graphics AI Studio · Powered by Groq</footer>
+
 <script>
-function showTab(tab,btn){document.querySelectorAll('section[id]').forEach(s=>s.style.display='none');document.getElementById(tab).style.display='block';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-function prepare(){document.getElementById('status').innerText='Backend Groq belum terhubung. Ini akan diaktifkan pada tahap integrasi AI.';document.getElementById('output').innerText='Konfigurasi Anda:\n'+'Kategori: '+document.getElementById('category').value+'\n'+'Bahasa: '+document.getElementById('language').value+'\n'+'Durasi: '+document.getElementById('duration').value+' detik\n'+'Jumlah judul: '+document.getElementById('titleCount').value+'\n'+'Gaya visual: '+document.getElementById('visual').value+'\n'+'Topik: '+document.getElementById('topic').value+'\n'+'Platform: '+document.getElementById('platform').value+'\n'+'Fokus: '+document.getElementById('focus').value+'\n\n'+'Dashboard berhasil menerima konfigurasi. AI akan dihubungkan pada tahap berikutnya.'}
-function resetForm(){document.getElementById('topic').value='';document.getElementById('output').innerText='Hasil generate akan muncul di area ini setelah sistem AI terhubung.';document.getElementById('status').innerText='Konfigurasi telah direset.'}
-function copyOutput(){navigator.clipboard.writeText(document.getElementById('output').innerText);alert('Output disalin.')}
-function downloadOutput(){const text=document.getElementById('output').innerText;const blob=new Blob([text],{type:'text/plain'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='motion-graphics-output.txt';a.click();URL.revokeObjectURL(url)}
-</script></body></html>
+const WORKER_URL = "https://motion-graphics-ai-api.ane-you1111.workers.dev";
+
+let generatedData = null;
+
+function showStatus(message, type = "info") {
+  const box = document.getElementById("status");
+  box.style.display = "block";
+  box.style.color = type === "error" ? "#ff8990" : "#b9d8ff";
+  box.textContent = message;
+}
+
+function buildPrompt() {
+  const topic = document.getElementById("topic").value.trim();
+  const category = document.getElementById("category").value;
+  const language = document.getElementById("language").value;
+  const platform = document.getElementById("platform").value;
+  const duration = Number(document.getElementById("duration").value);
+  const titleCount = Number(document.getElementById("titleCount").value);
+  const visualStyle = document.getElementById("visualStyle").value;
+  const extra = document.getElementById("extra").value.trim();
+
+  const sceneCount = duration / 13;
+
+  return `
+Anda adalah penulis naskah profesional, content strategist, dan sutradara
+animasi 2D motion graphics.
+
+Buat konsep video yang menarik untuk platform ${platform}.
+
+PENGATURAN:
+- Topik: ${topic || "Pilih topik menarik dan berpotensi membuat penonton penasaran"}
+- Kategori: ${category}
+- Bahasa: ${language}
+- Durasi total: ${duration} detik
+- Jumlah scene: ${sceneCount}
+- Durasi setiap scene: TEPAT 13 detik
+- Jumlah ide judul: ${titleCount}
+- Gaya visual: ${visualStyle}
+- Catatan: ${extra || "Tidak ada"}
+
+TUGAS:
+1. Buat ${titleCount} ide judul yang menarik, kuat, dan membuat penasaran.
+2. Pilih satu judul terbaik.
+3. Buat ringkasan cerita.
+4. Buat naskah lengkap yang terbagi menjadi ${sceneCount} scene.
+5. Setiap scene harus berdurasi tepat 13 detik.
+6. Buat narasi yang alami, tidak bertele-tele, dan sesuai durasi.
+7. Buat teks singkat yang tampil di layar.
+8. Buat prompt visual berbahasa Inggris yang spesifik untuk gambar/animasi 2D.
+9. Buat arahan animasi untuk setiap scene.
+10. Buat transisi dan efek suara yang sesuai.
+
+ATURAN VISUAL:
+- Semua scene harus menggunakan gaya ${visualStyle}.
+- Visual harus benar-benar berupa motion graphics 2D, bukan tampilan kode pemrograman.
+- Gunakan komposisi visual yang jelas dan mudah dianimasikan.
+- Hindari prompt yang terlalu abstrak.
+- Jaga konsistensi karakter, warna, dan gaya visual antarscene.
+- Jangan meminta AI menuliskan teks acak di dalam gambar.
+- Prompt visual harus menjelaskan objek, latar, komposisi, warna, dan pencahayaan.
+
+ATURAN NASKAH:
+- Scene pertama harus memiliki hook yang kuat.
+- Setiap scene harus terhubung secara logis.
+- Hindari pengulangan isi.
+- Scene terakhir harus memberikan kesimpulan atau pesan yang berkesan.
+- Jangan membuat klaim sejarah yang tidak berdasar.
+
+OUTPUT:
+Kembalikan HANYA JSON valid, tanpa markdown dan tanpa penjelasan di luar JSON.
+
+Gunakan struktur berikut:
+{
+  "titles": ["Judul 1", "Judul 2"],
+  "selected_title": "Judul terbaik",
+  "content_category": "Kategori",
+  "platform": "Platform",
+  "total_duration_seconds": ${duration},
+  "scene_count": ${sceneCount},
+  "script_summary": "Ringkasan cerita",
+  "scenes": [
+    {
+      "scene": 1,
+      "duration_seconds": 13,
+      "time_range": "00:00-00:13",
+      "narration": "Naskah narasi",
+      "on_screen_text": "Teks layar",
+      "visual_prompt": "Detailed English visual prompt",
+      "animation_direction": "Arahan animasi",
+      "transition": "Transisi ke scene berikutnya",
+      "audio_sfx": "Efek suara dan musik"
+    }
+  ]
+}
+
+Pastikan jumlah scene tepat ${sceneCount}, bukan kurang atau lebih.
+Pastikan seluruh scene memiliki duration_seconds bernilai 13.
+`;
+}
+
+async function generateContent() {
+  const btn = document.getElementById("generateBtn");
+  const output = document.getElementById("output");
+  const resultBox = document.getElementById("result");
+
+  btn.disabled = true;
+  btn.textContent = "SEDANG MEMBUAT KONTEN...";
+  output.style.display = "none";
+  generatedData = null;
+
+  showStatus("Menghubungi Groq AI. Proses ini mungkin membutuhkan waktu...");
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: [
+          {
+            role: "user",
+            content: buildPrompt()
+          }
+        ]
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error?.message ||
+        data.error ||
+        data.message ||
+        "Permintaan ke Groq gagal. Periksa konfigurasi Worker."
+      );
+    }
+
+    const answer = data.choices?.[0]?.message?.content;
+
+    if (!answer) {
+      throw new Error("Groq tidak mengembalikan hasil teks.");
+    }
+
+    let cleanAnswer = answer.trim();
+    cleanAnswer = cleanAnswer.replace(/^```json/i, "");
+    cleanAnswer = cleanAnswer.replace(/^```/, "");
+    cleanAnswer = cleanAnswer.replace(/```$/, "").trim();
+
+    const firstBrace = cleanAnswer.indexOf("{");
+    const lastBrace = cleanAnswer.lastIndexOf("}");
+
+    if (firstBrace === -1 || lastBrace === -1) {
+      throw new Error("Format hasil AI bukan JSON yang valid.");
+    }
+
+    cleanAnswer = cleanAnswer.substring(firstBrace, lastBrace + 1);
+    generatedData = JSON.parse(cleanAnswer);
+
+    const expectedScenes =
+      Number(document.getElementById("duration").value) / 13;
+
+    if (!Array.isArray(generatedData.scenes)) {
+      throw new Error("Data scene tidak ditemukan dalam hasil AI.");
+    }
+
+    if (generatedData.scenes.length !== expectedScenes) {
+      showStatus(
+        "Peringatan: AI menghasilkan " +
+        generatedData.scenes.length +
+        " scene, seharusnya " + expectedScenes +
+        ". Periksa hasil sebelum digunakan.",
+        "error"
+      );
+    } else {
+      showStatus("Berhasil! Konten selesai dibuat oleh Groq AI.");
+    }
+
+    renderResult();
+    output.style.display = "block";
+    output.scrollIntoView({ behavior: "smooth" });
+
+  } catch (error) {
+    showStatus("Gagal membuat konten: " + error.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "GENERATE KONTEN DENGAN AI";
+  }
+}
+
+function renderResult() {
+  const box = document.getElementById("result");
+
+  let html = `
+    <h3>${escapeHTML(generatedData.selected_title || "Judul belum tersedia")}</h3>
+    <p><strong>Ringkasan:</strong> ${escapeHTML(generatedData.script_summary || "")}</p>
+    <p><strong>Jumlah scene:</strong> ${generatedData.scenes.length}</p>
+    <h3>Alternatif Judul</h3>
+    <ol>
+      ${(generatedData.titles || []).map(t => `<li>${escapeHTML(t)}</li>`).join("")}
+    </ol>
+    <hr>
+    <h3>Rincian Scene</h3>
+  `;
+
+  generatedData.scenes.forEach(scene => {
+    html += `
+      <div class="scene">
+        <h3>Scene ${scene.scene} · ${escapeHTML(scene.time_range || "")}</h3>
+        <p><strong>Durasi:</strong> ${scene.duration_seconds || 13} detik</p>
+        <p><strong>Narasi:</strong><br>${escapeHTML(scene.narration || "")}</p>
+        <p><strong>Teks layar:</strong><br>${escapeHTML(scene.on_screen_text || "")}</p>
+        <p><strong>Prompt visual:</strong><br>${escapeHTML(scene.visual_prompt || "")}</p>
+        <p><strong>Arahan animasi:</strong><br>${escapeHTML(scene.animation_direction || "")}</p>
+        <p><strong>Transisi:</strong><br>${escapeHTML(scene.transition || "")}</p>
+        <p><strong>Audio / SFX:</strong><br>${escapeHTML(scene.audio_sfx || "")}</p>
+      </div>
+    `;
+  });
+
+  box.innerHTML = html;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function copyOutput() {
+  if (!generatedData) return;
+  navigator.clipboard.writeText(JSON.stringify(generatedData, null, 2))
+    .then(() => showStatus("Hasil berhasil disalin."));
+}
+
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function downloadJSON() {
+  if (!generatedData) return;
+  downloadFile(
+    JSON.stringify(generatedData, null, 2),
+    "motion-graphics-content.json",
+    "application/json"
+  );
+}
+
+function downloadTXT() {
+  if (!generatedData) return;
+
+  let text = "JUDUL: " + generatedData.selected_title + "\n\n";
+  text += "RINGKASAN:\n" + generatedData.script_summary + "\n\n";
+
+  generatedData.scenes.forEach(scene => {
+    text += "\n============================\n";
+    text += "SCENE " + scene.scene + " (" + scene.time_range + ")\n";
+    text += "============================\n";
+    text += "NARASI:\n" + scene.narration + "\n\n";
+    text += "TEKS LAYAR:\n" + scene.on_screen_text + "\n\n";
+    text += "PROMPT VISUAL:\n" + scene.visual_prompt + "\n\n";
+    text += "ARAHAN ANIMASI:\n" + scene.animation_direction + "\n\n";
+    text += "TRANSISI:\n" + scene.transition + "\n\n";
+    text += "AUDIO / SFX:\n" + scene.audio_sfx + "\n\n";
+  });
+
+  downloadFile(text, "motion-graphics-content.txt", "text/plain;charset=utf-8");
+}
+</script>
+</body>
+</html>
