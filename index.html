@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,20 +9,18 @@
 :root {
   --bg:#080d18;
   --panel:#111a2b;
-  --panel2:#172238;
   --border:#263550;
   --text:#edf3ff;
   --muted:#9aaac3;
   --accent:#7c5cff;
-  --accent2:#19c6b4;
-  --danger:#ff6b75;
+  --green:#19c6b4;
 }
 * { box-sizing:border-box; }
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
 }
 header {
   padding:25px 7%;
@@ -88,6 +87,68 @@ button.green { background:#087f73; }
   margin-top:18px;
   line-height:1.5;
 }
+#progressPanel {
+  display:none;
+  margin-top:20px;
+  padding:20px;
+  background:#0a1220;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.progressTop {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+#progressPercent { color:var(--green); }
+.progressTrack {
+  height:10px;
+  background:#263550;
+  border-radius:20px;
+  overflow:hidden;
+}
+#progressBar {
+  height:100%;
+  width:0%;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .5s ease;
+}
+#progressMessage {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+}
+.progressStep {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 0;
+  color:var(--muted);
+  font-size:14px;
+}
+.stepIcon {
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#263550;
+  font-size:12px;
+  flex-shrink:0;
+}
+.progressStep.done { color:var(--green); }
+.progressStep.done .stepIcon {
+  background:#104d47;
+  color:#71f0d9;
+}
+.progressStep.active { color:white; }
+.progressStep.active .stepIcon {
+  background:#493a85;
+  color:white;
+}
 #output { display:none; }
 .scene {
   border:1px solid var(--border);
@@ -97,16 +158,8 @@ button.green { background:#087f73; }
   margin:14px 0;
 }
 .scene h3 { color:#a995ff; margin-top:0; }
-.scene p { line-height:1.6; font-size:14px; }
+.scene p { line-height:1.6; font-size:14px; overflow-wrap:anywhere; }
 .scene strong { color:#b8c9e8; }
-pre {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  background:#0a1220;
-  padding:15px;
-  border-radius:8px;
-  font-size:12px;
-}
 footer {
   text-align:center;
   color:var(--muted);
@@ -124,112 +177,201 @@ footer {
 <body>
 <header>
   <h1>Motion Graphics AI Studio</h1>
-  <p>AI Content Research · Script Generator · 2D Motion Graphics</p>
+  <p>AI Content Generator · Script · 2D Motion Graphics</p>
 </header>
 
 <main>
-  <section class="panel">
-    <h2>01. Pengaturan Konten</h2>
+<section class="panel">
+  <h2>01. Pengaturan Konten</h2>
 
-    <label>Topik atau kata kunci (boleh dikosongkan)</label>
-    <input id="topic" placeholder="Contoh: Kerajaan Majapahit, motivasi hidup, sejarah dunia">
+  <label>Topik atau kata kunci (boleh dikosongkan)</label>
+  <input id="topic" placeholder="Contoh: Kerajaan Majapahit, motivasi hidup">
 
-    <div class="grid">
-      <div>
-        <label>Kategori konten</label>
-        <select id="category">
-          <option value="Campuran">Campuran</option>
-          <option value="Sejarah">Sejarah</option>
-          <option value="Motivasi kehidupan">Motivasi kehidupan</option>
-        </select>
-      </div>
-
-      <div>
-        <label>Bahasa</label>
-        <select id="language">
-          <option value="Bahasa Indonesia">Bahasa Indonesia</option>
-          <option value="English">English</option>
-        </select>
-      </div>
-
-      <div>
-        <label>Platform</label>
-        <select id="platform">
-          <option>TikTok</option>
-          <option>YouTube Shorts</option>
-          <option>Instagram Reels</option>
-          <option>YouTube</option>
-        </select>
-      </div>
-
-      <div>
-        <label>Durasi total video</label>
-        <select id="duration">
-          <option value="65">65 detik (5 scene)</option>
-          <option value="130">130 detik (10 scene)</option>
-          <option value="195">195 detik (15 scene)</option>
-          <option value="260">260 detik (20 scene)</option>
-        </select>
-      </div>
-
-      <div>
-        <label>Jumlah ide judul</label>
-        <select id="titleCount">
-          <option value="5">5 judul</option>
-          <option value="10">10 judul</option>
-        </select>
-      </div>
-
-      <div>
-        <label>Gaya visual</label>
-        <select id="visualStyle">
-          <option>Modern 2D Motion Graphics</option>
-          <option>Minimalist 2D Infographic</option>
-          <option>Cinematic 2D Documentary</option>
-          <option>Dark UI Motion Graphics</option>
-          <option>Flat Vector Animation</option>
-        </select>
-      </div>
+  <div class="grid">
+    <div>
+      <label>Kategori konten</label>
+      <select id="category">
+        <option value="Campuran">Campuran</option>
+        <option value="Sejarah">Sejarah</option>
+        <option value="Motivasi kehidupan">Motivasi kehidupan</option>
+      </select>
     </div>
 
-    <label>Catatan tambahan (opsional)</label>
-    <textarea id="extra" placeholder="Contoh: Buat pembukaan yang menarik, alur cerita dramatis, dan penutup yang kuat."></textarea>
-
-    <button id="generateBtn" onclick="generateContent()">GENERATE KONTEN DENGAN AI</button>
-
-    <div id="status"></div>
-
-    <p class="note">
-      Setiap scene berdurasi tepat 13 detik. AI akan membuat ide judul, ringkasan,
-      naskah, teks layar, prompt visual, arahan animasi, transisi, dan efek suara.
-      Analisis tren real-time belum terhubung pada versi ini.
-    </p>
-  </section>
-
-  <section class="panel" id="output">
-    <h2>02. Hasil Generasi AI</h2>
-    <div id="result"></div>
-
-    <div class="actions">
-      <button class="secondary" onclick="copyOutput()">SALIN HASIL</button>
-      <button class="green" onclick="downloadTXT()">DOWNLOAD TXT</button>
-      <button class="secondary" onclick="downloadJSON()">DOWNLOAD JSON</button>
+    <div>
+      <label>Bahasa</label>
+      <select id="language">
+        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+        <option value="English">English</option>
+      </select>
     </div>
-  </section>
+
+    <div>
+      <label>Platform</label>
+      <select id="platform">
+        <option>TikTok</option>
+        <option>YouTube Shorts</option>
+        <option>Instagram Reels</option>
+        <option>YouTube</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Durasi total video</label>
+      <select id="duration">
+        <option value="65">65 detik (5 scene)</option>
+        <option value="130">130 detik (10 scene)</option>
+        <option value="195">195 detik (15 scene)</option>
+        <option value="260">260 detik (20 scene)</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Jumlah ide judul</label>
+      <select id="titleCount">
+        <option value="5">5 judul</option>
+        <option value="10">10 judul</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Gaya visual</label>
+      <select id="visualStyle">
+        <option>Modern 2D Motion Graphics</option>
+        <option>Minimalist 2D Infographic</option>
+        <option>Cinematic 2D Documentary</option>
+        <option>Dark UI Motion Graphics</option>
+        <option>Flat Vector Animation</option>
+      </select>
+    </div>
+  </div>
+
+  <label>Catatan tambahan (opsional)</label>
+  <textarea id="extra" placeholder="Contoh: Pembukaan menarik, cerita dramatis, penutup kuat."></textarea>
+
+  <button id="generateBtn" onclick="generateContent()">
+    GENERATE KONTEN DENGAN AI
+  </button>
+
+  <div id="status"></div>
+
+  <div id="progressPanel">
+    <div class="progressTop">
+      <strong id="progressTitle">Memulai proses AI...</strong>
+      <strong id="progressPercent">0%</strong>
+    </div>
+
+    <div class="progressTrack">
+      <div id="progressBar"></div>
+    </div>
+
+    <div id="progressMessage">Menyiapkan permintaan...</div>
+
+    <div id="progressSteps">
+      <div class="progressStep" id="step1">
+        <span class="stepIcon">1</span>
+        <span>Menyiapkan topik dan instruksi</span>
+      </div>
+      <div class="progressStep" id="step2">
+        <span class="stepIcon">2</span>
+        <span>Mengirim permintaan ke Groq AI</span>
+      </div>
+      <div class="progressStep" id="step3">
+        <span class="stepIcon">3</span>
+        <span>Menunggu respons dan generasi AI</span>
+      </div>
+      <div class="progressStep" id="step4">
+        <span class="stepIcon">4</span>
+        <span>Memeriksa judul dan naskah</span>
+      </div>
+      <div class="progressStep" id="step5">
+        <span class="stepIcon">5</span>
+        <span>Menyiapkan seluruh scene</span>
+      </div>
+      <div class="progressStep" id="step6">
+        <span class="stepIcon">6</span>
+        <span>Menampilkan hasil akhir</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">
+    Setiap scene berdurasi tepat 13 detik. Progres merupakan estimasi
+    tahapan aplikasi, bukan persentase pekerjaan internal Groq.
+    Analisis tren real-time belum terhubung.
+  </p>
+</section>
+
+<section class="panel" id="output">
+  <h2>02. Hasil Generasi AI</h2>
+  <div id="result"></div>
+  <div class="actions">
+    <button class="secondary" onclick="copyOutput()">SALIN HASIL</button>
+    <button class="green" onclick="downloadTXT()">DOWNLOAD TXT</button>
+    <button class="secondary" onclick="downloadJSON()">DOWNLOAD JSON</button>
+  </div>
+</section>
 </main>
 
 <footer>Motion Graphics AI Studio · Powered by Groq</footer>
 
 <script>
-const WORKER_URL = "https://motion-graphics-ai-api.ane-you1111.workers.dev";
+const WORKER_URL =
+  "https://motion-graphics-ai-api.ane-you1111.workers.dev";
 
 let generatedData = null;
+let progressTimer = null;
+let currentProgress = 0;
 
 function showStatus(message, type = "info") {
   const box = document.getElementById("status");
   box.style.display = "block";
   box.style.color = type === "error" ? "#ff8990" : "#b9d8ff";
   box.textContent = message;
+}
+
+function setProgress(percent, title, message, activeStep) {
+  currentProgress = Math.max(currentProgress, percent);
+
+  document.getElementById("progressBar").style.width =
+    currentProgress + "%";
+
+  document.getElementById("progressPercent").textContent =
+    Math.round(currentProgress) + "%";
+
+  document.getElementById("progressTitle").textContent = title;
+  document.getElementById("progressMessage").textContent = message;
+
+  for (let i = 1; i <= 6; i++) {
+    const step = document.getElementById("step" + i);
+    step.classList.remove("done", "active");
+
+    if (i < activeStep) {
+      step.classList.add("done");
+      step.querySelector(".stepIcon").textContent = "✓";
+    } else if (i === activeStep) {
+      step.classList.add("active");
+      step.querySelector(".stepIcon").textContent = "●";
+    } else {
+      step.querySelector(".stepIcon").textContent = i;
+    }
+  }
+}
+
+function finishProgress() {
+  clearInterval(progressTimer);
+  setProgress(
+    100,
+    "Selesai!",
+    "Hasil AI berhasil diproses dan ditampilkan.",
+    7
+  );
+
+  for (let i = 1; i <= 6; i++) {
+    const step = document.getElementById("step" + i);
+    step.classList.remove("active");
+    step.classList.add("done");
+    step.querySelector(".stepIcon").textContent = "✓";
+  }
 }
 
 function buildPrompt() {
@@ -245,59 +387,57 @@ function buildPrompt() {
   const sceneCount = duration / 13;
 
   return `
-Anda adalah penulis naskah profesional, content strategist, dan sutradara
-animasi 2D motion graphics.
+Anda adalah penulis naskah profesional, content strategist,
+dan sutradara animasi 2D motion graphics.
 
-Buat konsep video yang menarik untuk platform ${platform}.
+Buat konsep video menarik untuk ${platform}.
 
 PENGATURAN:
-- Topik: ${topic || "Pilih topik menarik dan berpotensi membuat penonton penasaran"}
-- Kategori: ${category}
-- Bahasa: ${language}
-- Durasi total: ${duration} detik
-- Jumlah scene: ${sceneCount}
-- Durasi setiap scene: TEPAT 13 detik
-- Jumlah ide judul: ${titleCount}
-- Gaya visual: ${visualStyle}
-- Catatan: ${extra || "Tidak ada"}
+Topik: ${topic || "Pilih topik menarik"}
+Kategori: ${category}
+Bahasa: ${language}
+Durasi: ${duration} detik
+Jumlah scene: ${sceneCount}
+Durasi per scene: tepat 13 detik
+Jumlah ide judul: ${titleCount}
+Gaya visual: ${visualStyle}
+Catatan: ${extra || "Tidak ada"}
 
 TUGAS:
-1. Buat ${titleCount} ide judul yang menarik, kuat, dan membuat penasaran.
+1. Buat ${titleCount} ide judul menarik dan membuat penasaran.
 2. Pilih satu judul terbaik.
 3. Buat ringkasan cerita.
-4. Buat naskah lengkap yang terbagi menjadi ${sceneCount} scene.
-5. Setiap scene harus berdurasi tepat 13 detik.
-6. Buat narasi yang alami, tidak bertele-tele, dan sesuai durasi.
-7. Buat teks singkat yang tampil di layar.
-8. Buat prompt visual berbahasa Inggris yang spesifik untuk gambar/animasi 2D.
-9. Buat arahan animasi untuk setiap scene.
-10. Buat transisi dan efek suara yang sesuai.
+4. Buat naskah yang terbagi menjadi ${sceneCount} scene.
+5. Setiap scene harus tepat 13 detik.
+6. Buat narasi yang alami dan sesuai durasi.
+7. Buat teks singkat di layar.
+8. Buat prompt visual berbahasa Inggris.
+9. Buat arahan animasi setiap scene.
+10. Buat transisi dan efek suara.
 
 ATURAN VISUAL:
-- Semua scene harus menggunakan gaya ${visualStyle}.
-- Visual harus benar-benar berupa motion graphics 2D, bukan tampilan kode pemrograman.
-- Gunakan komposisi visual yang jelas dan mudah dianimasikan.
-- Hindari prompt yang terlalu abstrak.
-- Jaga konsistensi karakter, warna, dan gaya visual antarscene.
-- Jangan meminta AI menuliskan teks acak di dalam gambar.
-- Prompt visual harus menjelaskan objek, latar, komposisi, warna, dan pencahayaan.
+- Gunakan gaya ${visualStyle}.
+- Visual harus berupa motion graphics 2D.
+- Bukan tampilan kode pemrograman.
+- Jelaskan objek, latar, komposisi, warna, dan pencahayaan.
+- Hindari teks acak dalam gambar.
+- Jaga konsistensi visual antarscene.
 
 ATURAN NASKAH:
-- Scene pertama harus memiliki hook yang kuat.
-- Setiap scene harus terhubung secara logis.
-- Hindari pengulangan isi.
-- Scene terakhir harus memberikan kesimpulan atau pesan yang berkesan.
-- Jangan membuat klaim sejarah yang tidak berdasar.
+- Scene pertama harus memiliki hook kuat.
+- Semua scene terhubung secara logis.
+- Hindari pengulangan.
+- Scene terakhir memberikan kesimpulan berkesan.
+- Jangan membuat klaim sejarah tanpa dasar.
 
-OUTPUT:
-Kembalikan HANYA JSON valid, tanpa markdown dan tanpa penjelasan di luar JSON.
+Kembalikan HANYA JSON valid tanpa markdown.
 
-Gunakan struktur berikut:
+Struktur:
 {
   "titles": ["Judul 1", "Judul 2"],
   "selected_title": "Judul terbaik",
-  "content_category": "Kategori",
-  "platform": "Platform",
+  "content_category": "${category}",
+  "platform": "${platform}",
   "total_duration_seconds": ${duration},
   "scene_count": ${sceneCount},
   "script_summary": "Ringkasan cerita",
@@ -310,14 +450,14 @@ Gunakan struktur berikut:
       "on_screen_text": "Teks layar",
       "visual_prompt": "Detailed English visual prompt",
       "animation_direction": "Arahan animasi",
-      "transition": "Transisi ke scene berikutnya",
+      "transition": "Transisi",
       "audio_sfx": "Efek suara dan musik"
     }
   ]
 }
 
-Pastikan jumlah scene tepat ${sceneCount}, bukan kurang atau lebih.
-Pastikan seluruh scene memiliki duration_seconds bernilai 13.
+Pastikan jumlah scene tepat ${sceneCount}.
+Pastikan setiap scene berdurasi 13 detik.
 `;
 }
 
@@ -325,46 +465,89 @@ async function generateContent() {
   const btn = document.getElementById("generateBtn");
   const output = document.getElementById("output");
   const resultBox = document.getElementById("result");
+  const progressPanel = document.getElementById("progressPanel");
 
   btn.disabled = true;
   btn.textContent = "SEDANG MEMBUAT KONTEN...";
   output.style.display = "none";
+  resultBox.innerHTML = "";
   generatedData = null;
 
-  showStatus("Menghubungi Groq AI. Proses ini mungkin membutuhkan waktu...");
+  document.getElementById("status").style.display = "none";
+  progressPanel.style.display = "block";
+
+  currentProgress = 0;
+  clearInterval(progressTimer);
+
+  setProgress(
+    5,
+    "Menyiapkan permintaan",
+    "Membaca pengaturan konten...",
+    1
+  );
 
   try {
-    const response = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        messages: [
-          {
-            role: "user",
-            content: buildPrompt()
-          }
-        ]
-      })
-    });
+    const prompt = buildPrompt();
 
-    const data = await response.json();
+    setProgress(
+      10,
+      "Mengirim permintaan",
+      "Menghubungkan aplikasi dengan Groq AI...",
+      2
+    );
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 65000);
+
+    let response;
+
+    try {
+      response = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          messages: [{
+            role: "user",
+            content: prompt
+          }]
+        })
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
 
     if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
       throw new Error(
-        data.error?.message ||
-        data.error ||
-        data.message ||
-        "Permintaan ke Groq gagal. Periksa konfigurasi Worker."
+        errorData.error?.message ||
+        errorData.error ||
+        "Permintaan Groq gagal. Kode HTTP: " + response.status
       );
     }
 
+    setProgress(
+      75,
+      "Respons AI diterima",
+      "Groq sudah mengirimkan jawaban. Memeriksa hasil...",
+      4
+    );
+
+    const data = await response.json();
     const answer = data.choices?.[0]?.message?.content;
 
     if (!answer) {
       throw new Error("Groq tidak mengembalikan hasil teks.");
     }
+
+    setProgress(
+      82,
+      "Memeriksa hasil AI",
+      "Membaca judul, ringkasan, dan naskah...",
+      4
+    );
 
     let cleanAnswer = answer.trim();
     cleanAnswer = cleanAnswer.replace(/^```json/i, "");
@@ -375,18 +558,33 @@ async function generateContent() {
     const lastBrace = cleanAnswer.lastIndexOf("}");
 
     if (firstBrace === -1 || lastBrace === -1) {
-      throw new Error("Format hasil AI bukan JSON yang valid.");
+      throw new Error("Format hasil AI bukan JSON valid.");
     }
 
-    cleanAnswer = cleanAnswer.substring(firstBrace, lastBrace + 1);
+    cleanAnswer = cleanAnswer.substring(
+      firstBrace,
+      lastBrace + 1
+    );
+
     generatedData = JSON.parse(cleanAnswer);
+
+    if (!Array.isArray(generatedData.scenes)) {
+      throw new Error("Data scene tidak ditemukan.");
+    }
+
+    setProgress(
+      92,
+      "Menyiapkan scene",
+      "Menampilkan rincian narasi dan prompt visual...",
+      5
+    );
+
+    renderResult();
 
     const expectedScenes =
       Number(document.getElementById("duration").value) / 13;
 
-    if (!Array.isArray(generatedData.scenes)) {
-      throw new Error("Data scene tidak ditemukan dalam hasil AI.");
-    }
+    output.style.display = "block";
 
     if (generatedData.scenes.length !== expectedScenes) {
       showStatus(
@@ -400,12 +598,28 @@ async function generateContent() {
       showStatus("Berhasil! Konten selesai dibuat oleh Groq AI.");
     }
 
-    renderResult();
-    output.style.display = "block";
+    finishProgress();
+
     output.scrollIntoView({ behavior: "smooth" });
 
   } catch (error) {
-    showStatus("Gagal membuat konten: " + error.message, "error");
+    clearInterval(progressTimer);
+
+    const message = error.name === "AbortError"
+      ? "Permintaan melewati batas waktu. Silakan coba lagi."
+      : error.message;
+
+    showStatus("Gagal membuat konten: " + message, "error");
+
+    document.getElementById("progressTitle").textContent =
+      "Proses gagal";
+
+    document.getElementById("progressMessage").textContent =
+      "Periksa pesan error di atas sebelum mencoba kembali.";
+
+    document.getElementById("progressPercent").textContent =
+      Math.round(currentProgress) + "%";
+
   } finally {
     btn.disabled = false;
     btn.textContent = "GENERATE KONTEN DENGAN AI";
@@ -417,11 +631,14 @@ function renderResult() {
 
   let html = `
     <h3>${escapeHTML(generatedData.selected_title || "Judul belum tersedia")}</h3>
-    <p><strong>Ringkasan:</strong> ${escapeHTML(generatedData.script_summary || "")}</p>
+    <p><strong>Ringkasan:</strong>
+    ${escapeHTML(generatedData.script_summary || "")}</p>
     <p><strong>Jumlah scene:</strong> ${generatedData.scenes.length}</p>
     <h3>Alternatif Judul</h3>
     <ol>
-      ${(generatedData.titles || []).map(t => `<li>${escapeHTML(t)}</li>`).join("")}
+      ${(generatedData.titles || []).map(t =>
+        `<li>${escapeHTML(t)}</li>`
+      ).join("")}
     </ol>
     <hr>
     <h3>Rincian Scene</h3>
@@ -457,8 +674,10 @@ function escapeHTML(value) {
 
 function copyOutput() {
   if (!generatedData) return;
-  navigator.clipboard.writeText(JSON.stringify(generatedData, null, 2))
-    .then(() => showStatus("Hasil berhasil disalin."));
+
+  navigator.clipboard.writeText(
+    JSON.stringify(generatedData, null, 2)
+  ).then(() => showStatus("Hasil berhasil disalin."));
 }
 
 function downloadFile(content, filename, type) {
@@ -473,6 +692,7 @@ function downloadFile(content, filename, type) {
 
 function downloadJSON() {
   if (!generatedData) return;
+
   downloadFile(
     JSON.stringify(generatedData, null, 2),
     "motion-graphics-content.json",
@@ -483,22 +703,29 @@ function downloadJSON() {
 function downloadTXT() {
   if (!generatedData) return;
 
-  let text = "JUDUL: " + generatedData.selected_title + "\n\n";
-  text += "RINGKASAN:\n" + generatedData.script_summary + "\n\n";
+  let content =
+    "JUDUL: " + generatedData.selected_title + "\n\n";
+
+  content +=
+    "RINGKASAN:\n" + generatedData.script_summary + "\n\n";
 
   generatedData.scenes.forEach(scene => {
-    text += "\n============================\n";
-    text += "SCENE " + scene.scene + " (" + scene.time_range + ")\n";
-    text += "============================\n";
-    text += "NARASI:\n" + scene.narration + "\n\n";
-    text += "TEKS LAYAR:\n" + scene.on_screen_text + "\n\n";
-    text += "PROMPT VISUAL:\n" + scene.visual_prompt + "\n\n";
-    text += "ARAHAN ANIMASI:\n" + scene.animation_direction + "\n\n";
-    text += "TRANSISI:\n" + scene.transition + "\n\n";
-    text += "AUDIO / SFX:\n" + scene.audio_sfx + "\n\n";
+    content += "\n============================\n";
+    content += "SCENE " + scene.scene + " (" + scene.time_range + ")\n";
+    content += "============================\n";
+    content += "NARASI:\n" + scene.narration + "\n\n";
+    content += "TEKS LAYAR:\n" + scene.on_screen_text + "\n\n";
+    content += "PROMPT VISUAL:\n" + scene.visual_prompt + "\n\n";
+    content += "ARAHAN ANIMASI:\n" + scene.animation_direction + "\n\n";
+    content += "TRANSISI:\n" + scene.transition + "\n\n";
+    content += "AUDIO / SFX:\n" + scene.audio_sfx + "\n\n";
   });
 
-  downloadFile(text, "motion-graphics-content.txt", "text/plain;charset=utf-8");
+  downloadFile(
+    content,
+    "motion-graphics-content.txt",
+    "text/plain;charset=utf-8"
+  );
 }
 </script>
 </body>
