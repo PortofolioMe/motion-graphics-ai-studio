@@ -1,1438 +1,373 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Motion Graphics AI Studio - YouTube</title>
-
 <style>
-:root{
-  --bg:#080d18;
-  --panel:#111a2b;
-  --panel2:#172238;
-  --line:#263650;
-  --text:#edf3ff;
-  --muted:#91a1ba;
-  --blue:#548cff;
-  --green:#21c58e;
-  --red:#ff647c;
-}
+:root{--bg:#080d18;--panel:#111a2b;--line:#263650;--text:#edf3ff;--muted:#91a1ba;--blue:#548cff;--green:#21c58e}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header{
-  padding:25px 5%;
-  border-bottom:1px solid var(--line);
-  background:#0c1423;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:25px 5%;border-bottom:1px solid var(--line);background:#0c1423}
 header h1{margin:0;font-size:25px}
 header p{color:var(--muted);margin:8px 0 0}
-main{
-  max-width:1500px;
-  margin:auto;
-  padding:25px 4% 60px;
-}
-.panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:22px;
-  margin-bottom:20px;
-}
+main{max-width:1500px;margin:auto;padding:25px 4% 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:20px}
 h2{font-size:19px;margin:0 0 18px}
 h3{font-size:16px;margin:0 0 12px}
-label{
-  display:block;
-  color:#c8d5e9;
-  font-size:13px;
-  margin-bottom:7px;
-}
-input,select,textarea{
-  width:100%;
-  padding:12px;
-  background:#0b1424;
-  border:1px solid var(--line);
-  border-radius:9px;
-  color:white;
-  font-size:14px;
-}
+label{display:block;color:#c8d5e9;font-size:13px;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;background:#0b1424;border:1px solid var(--line);border-radius:9px;color:white;font-size:14px}
 textarea{min-height:90px;resize:vertical}
 input[type=file]{font-size:12px;padding:9px}
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
-}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .field{margin-bottom:15px}
-button{
-  border:0;
-  border-radius:9px;
-  padding:12px 17px;
-  font-weight:bold;
-  cursor:pointer;
-  color:white;
-  background:var(--blue);
-}
+button{border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer;color:white;background:var(--blue)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .btn-green{background:#159b72}
 .btn-dark{background:#263650}
-.actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:15px;
-}
-.muted{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-.status{
-  margin-top:15px;
-  padding:13px;
-  border-radius:9px;
-  background:#0b1424;
-  color:#b8c9e4;
-  font-size:13px;
-  line-height:1.6;
-}
-.progress{
-  height:8px;
-  background:#263650;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:10px;
-}
-.progress div{
-  height:100%;
-  width:0;
-  background:var(--green);
-  transition:width .3s;
-}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.status{margin-top:15px;padding:13px;border-radius:9px;background:#0b1424;color:#b8c9e4;font-size:13px;line-height:1.6;white-space:pre-line}
+.progress{height:8px;background:#263650;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;width:0;background:var(--green);transition:width .3s}
 .hidden{display:none!important}
-.result-title{
-  padding:12px;
-  background:#0b1424;
-  border:1px solid var(--line);
-  border-radius:9px;
-  margin:8px 0;
-  font-size:14px;
-}
-.scene-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  align-items:start;
-}
-.scene-card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:15px;
-  min-width:0;
-  margin-bottom:12px;
-}
-.scene-number{
-  color:#78a5ff;
-  font-size:13px;
-  font-weight:bold;
-  margin-bottom:12px;
-}
-.scene-card textarea{
-  margin-bottom:12px;
-  min-height:100px;
-}
+.result-title{padding:12px;background:#0b1424;border:1px solid var(--line);border-radius:9px;margin:8px 0;font-size:14px}
+.scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:start}
+.scene-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0;margin-bottom:12px}
+.scene-number{color:#78a5ff;font-size:13px;font-weight:bold;margin-bottom:12px}
+.scene-card textarea{margin-bottom:12px;min-height:100px}
 .scene-card .prompt{min-height:125px}
-.upload-box{
-  background:#0b1424;
-  border:1px dashed #3a5276;
-  border-radius:10px;
-  padding:12px;
-  margin-bottom:12px;
-}
-.preview{
-  width:100%;
-  max-height:220px;
-  object-fit:contain;
-  background:#050a12;
-  border-radius:8px;
-  margin-top:10px;
-}
+.upload-box{background:#0b1424;border:1px dashed #3a5276;border-radius:10px;padding:12px;margin-bottom:12px}
+.preview{width:100%;max-height:220px;object-fit:contain;background:#050a12;border-radius:8px;margin-top:10px}
 audio{width:100%;margin-top:10px}
-.file-name{
-  font-size:12px;
-  color:#a9bad4;
-  margin-top:7px;
-  overflow-wrap:anywhere;
-}
-.editor-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
-#exportStatus{white-space:pre-line}
-#downloadLink{
-  display:inline-block;
-  margin-top:12px;
-  color:#8fb6ff;
-  font-weight:bold;
-}
-.note{
-  background:#172238;
-  border:1px solid #344968;
-  border-radius:10px;
-  padding:12px;
-  margin-bottom:15px;
-  color:#b8c9e4;
-  font-size:13px;
-  line-height:1.6;
-}
-@media(max-width:900px){
-  .scene-grid{grid-template-columns:1fr}
-  .form-grid{grid-template-columns:1fr}
-}
+.file-name{font-size:12px;color:#a9bad4;margin-top:7px;overflow-wrap:anywhere}
+.editor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.note{background:#172238;border:1px solid #344968;border-radius:10px;padding:12px;margin-bottom:15px;color:#b8c9e4;font-size:13px;line-height:1.6}
+#downloadLink{display:inline-block;margin-top:12px;color:#8fb6ff;font-weight:bold}
+@media(max-width:900px){.scene-grid,.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h1>Motion Graphics AI Studio</h1>
-  <p>YouTube Video Creator • Horizontal 16:9 • Full HD 1920 × 1080 • MP4</p>
+<h1>Motion Graphics AI Studio</h1>
+<p>YouTube Video Creator • Horizontal 16:9 • Full HD 1920 × 1080 • MP4</p>
 </header>
 
 <main>
-
 <section class="panel">
-  <h2>1. Generator Konten AI</h2>
-
-  <div class="form-grid">
-
-    <div class="field">
-      <label>Topik konten</label>
-      <input id="topic" placeholder="Contoh: Kisah Runtuhnya Kerajaan Majapahit">
-    </div>
-
-    <div class="field">
-      <label>Kategori</label>
-      <select id="category">
-        <option value="Sejarah">Sejarah</option>
-        <option value="Motivasi Kehidupan">Motivasi Kehidupan</option>
-        <option value="Sejarah dan Motivasi">Sejarah dan Motivasi</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Bahasa</label>
-      <select id="language">
-        <option value="Bahasa Indonesia">Bahasa Indonesia</option>
-        <option value="English">English</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Platform</label>
-      <select id="platform" disabled>
-        <option value="YouTube">YouTube</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Durasi total</label>
-      <select id="duration">
-        <option value="65">65 detik (5 scene)</option>
-        <option value="130">130 detik (10 scene)</option>
-        <option value="195">195 detik (15 scene)</option>
-        <option value="260">260 detik (20 scene)</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Jumlah ide judul</label>
-      <select id="titleCount">
-        <option value="5">5 judul</option>
-        <option value="10">10 judul</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Gaya visual</label>
-      <select id="visualStyle">
-        <option>Modern 2D Motion Graphics</option>
-        <option>Minimalist 2D Infographic</option>
-        <option>Cinematic 2D Documentary</option>
-        <option>Dark UI Motion Graphics</option>
-        <option>Flat Vector Animation</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Catatan tambahan (opsional)</label>
-      <input id="notes" placeholder="Contoh: gaya dokumenter, emosional, dramatis">
-    </div>
-
-  </div>
-
-  <div class="actions">
-    <button id="generateBtn" onclick="generateContent()">GENERATE KONTEN AI</button>
-  </div>
-
-  <div id="generateStatus" class="status hidden"></div>
-  <div class="progress"><div id="generateProgress"></div></div>
+<h2>1. Generator Konten AI</h2>
+<div class="form-grid">
+<div class="field"><label>Topik konten</label><input id="topic" placeholder="Contoh: Kisah Runtuhnya Kerajaan Majapahit"></div>
+<div class="field"><label>Kategori</label><select id="category"><option value="Sejarah">Sejarah</option><option value="Motivasi Kehidupan">Motivasi Kehidupan</option><option value="Sejarah dan Motivasi">Sejarah dan Motivasi</option></select></div>
+<div class="field"><label>Bahasa</label><select id="language"><option value="Bahasa Indonesia">Bahasa Indonesia</option><option value="English">English</option></select></div>
+<div class="field"><label>Platform</label><select id="platform" disabled><option value="YouTube">YouTube</option></select></div>
+<div class="field"><label>Durasi total</label><select id="duration"><option value="65">65 detik (5 scene)</option><option value="130">130 detik (10 scene)</option><option value="195">195 detik (15 scene)</option><option value="260">260 detik (20 scene)</option></select></div>
+<div class="field"><label>Jumlah ide judul</label><select id="titleCount"><option value="5">5 judul</option><option value="10">10 judul</option></select></div>
+<div class="field"><label>Gaya visual</label><select id="visualStyle"><option>Modern 2D Motion Graphics</option><option>Minimalist 2D Infographic</option><option>Cinematic 2D Documentary</option><option>Dark UI Motion Graphics</option><option>Flat Vector Animation</option></select></div>
+<div class="field"><label>Catatan tambahan (opsional)</label><input id="notes" placeholder="Contoh: gaya dokumenter, emosional, dramatis"></div>
+</div>
+<div class="actions"><button id="generateBtn" onclick="generateContent()">GENERATE KONTEN AI</button></div>
+<div id="generateStatus" class="status hidden"></div>
+<div class="progress"><div id="generateProgress"></div></div>
 </section>
-
 
 <section id="resultsPanel" class="panel hidden">
-  <h2>2. Hasil Generate</h2>
-
-  <div id="titles"></div>
-
-  <div class="field" style="margin-top:18px">
-    <label>Judul yang digunakan</label>
-    <input id="chosenTitle">
-  </div>
-
-  <div class="field">
-    <label>Ringkasan / naskah utama</label>
-    <textarea id="mainScript"></textarea>
-  </div>
-
-  <div class="actions">
-    <button class="btn-dark" onclick="downloadText()">UNDUH NASKAH TXT</button>
-    <button class="btn-dark" onclick="downloadJSON()">UNDUH DATA JSON</button>
-  </div>
+<h2>2. Hasil Generate</h2>
+<div id="titles"></div>
+<div class="field" style="margin-top:18px"><label>Judul yang digunakan</label><input id="chosenTitle"></div>
+<div class="field"><label>Ringkasan / naskah utama</label><textarea id="mainScript"></textarea></div>
+<div class="actions">
+<button class="btn-dark" onclick="downloadText()">UNDUH NASKAH TXT</button>
+<button class="btn-dark" onclick="downloadJSON()">UNDUH DATA JSON</button>
+</div>
 </section>
-
 
 <section id="editorPanel" class="panel hidden">
-
-  <div class="editor-head">
-    <div>
-      <h2 style="margin-bottom:5px">3. Scene Editor & Upload</h2>
-      <div class="muted">
-        Setiap scene berdurasi tepat 13 detik. Unggah satu gambar atau video dan satu audio narator untuk setiap scene.
-      </div>
-    </div>
-  </div>
-
-  <div class="note">
-    Format video akhir: MP4, horizontal 16:9, Full HD 1920 × 1080, 30 FPS.
-    Untuk hasil terbaik, gunakan visual horizontal. Visual vertikal akan dipotong agar memenuhi layar.
-  </div>
-
-  <div class="scene-grid">
-
-    <div>
-      <h3>Kolom 1 — Narasi & Prompt</h3>
-      <div id="sceneTexts"></div>
-    </div>
-
-    <div>
-      <h3>Kolom 2 — Unggah Visual</h3>
-      <div id="sceneVisuals"></div>
-    </div>
-
-    <div>
-      <h3>Kolom 3 — Audio Narator</h3>
-      <div id="sceneAudios"></div>
-    </div>
-
-  </div>
-
-  <div class="actions" style="margin-top:25px">
-    <button id="videoOnlyBtn" class="btn-green" onclick="exportFinalVideo(false)">
-      GABUNGKAN VIDEO
-    </button>
-
-    <button id="videoAudioBtn" onclick="exportFinalVideo(true)">
-      GABUNGKAN VIDEO + AUDIO NARATOR
-    </button>
-  </div>
-
-  <div id="exportStatus" class="status hidden"></div>
-  <div class="progress"><div id="exportProgress"></div></div>
-
-  <a id="downloadLink" class="hidden" download="motion-graphics-video.mp4">
-    UNDUH VIDEO MP4 HASIL GABUNGAN
-  </a>
-
+<div class="editor-head">
+<div><h2 style="margin-bottom:5px">3. Scene Editor & Upload</h2><div class="muted">Setiap scene berdurasi 13 detik. Unggah satu gambar atau video dan satu audio narator untuk setiap scene.</div></div>
+</div>
+<div class="note">Format akhir MP4, horizontal 16:9, Full HD 1920 × 1080, 30 FPS. Visual vertikal akan dipotong agar memenuhi layar horizontal.</div>
+<div class="scene-grid">
+<div><h3>Kolom 1 — Narasi & Prompt</h3><div id="sceneTexts"></div></div>
+<div><h3>Kolom 2 — Unggah Visual</h3><div id="sceneVisuals"></div></div>
+<div><h3>Kolom 3 — Audio Narator</h3><div id="sceneAudios"></div></div>
+</div>
+<div class="actions" style="margin-top:25px">
+<button id="videoOnlyBtn" class="btn-green" onclick="exportFinalVideo(false)">GABUNGKAN VIDEO</button>
+<button id="videoAudioBtn" onclick="exportFinalVideo(true)">GABUNGKAN VIDEO + AUDIO NARATOR</button>
+</div>
+<div id="exportStatus" class="status hidden"></div>
+<div class="progress"><div id="exportProgress"></div></div>
+<a id="downloadLink" class="hidden" download="motion-graphics-video.mp4">UNDUH VIDEO MP4 HASIL GABUNGAN</a>
 </section>
-
 </main>
 
-<!-- Mesin FFmpeg untuk mengubah hasil rekaman menjadi MP4 -->
 <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
-
 <script>
-const API_URL = "https://motion-graphics-ai-api.ane-you1111.workers.dev";
+const API_URL="https://motion-graphics-ai-api.ane-you1111.workers.dev";
+let generatedData=null,sceneAssets=[],sceneAudioFiles=[],exportBusy=false,previousExportUrl=null,ffmpegInstance=null,ffmpegLoading=null;
 
-let generatedData = null;
-let sceneAssets = [];
-let sceneAudioFiles = [];
-let exportBusy = false;
-let previousExportUrl = null;
-let ffmpegInstance = null;
-let ffmpegLoading = null;
+function setGenerateStatus(message,percent){const el=document.getElementById("generateStatus");el.classList.remove("hidden");el.textContent=message;document.getElementById("generateProgress").style.width=percent+"%"}
+function setExportStatus(message,percent){const el=document.getElementById("exportStatus");el.classList.remove("hidden");el.textContent=message;document.getElementById("exportProgress").style.width=percent+"%"}
+function clearMediaAssets(){sceneAssets.forEach(x=>{if(x?.url)URL.revokeObjectURL(x.url)});sceneAudioFiles.forEach(x=>{if(x?.url)URL.revokeObjectURL(x.url)});sceneAssets=[];sceneAudioFiles=[]}
 
-
-function setGenerateStatus(message, percent) {
-  const el = document.getElementById("generateStatus");
-  el.classList.remove("hidden");
-  el.textContent = message;
-  document.getElementById("generateProgress").style.width = percent + "%";
+function cleanJSON(raw){
+ if(typeof raw==="object"&&raw!==null)return raw;
+ let t=String(raw||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");
+ try{return JSON.parse(t)}catch(e){}
+ const s=t.indexOf("{"),en=t.lastIndexOf("}");
+ if(s!==-1&&en>s)return JSON.parse(t.slice(s,en+1));
+ throw new Error("Format jawaban AI tidak terbaca sebagai JSON.");
 }
+function getAIContent(data){if(data.choices?.[0]?.message)return data.choices[0].message.content;return data.content||data.response||data.text||data.output||data.result}
 
-
-function setExportStatus(message, percent) {
-  const el = document.getElementById("exportStatus");
-  el.classList.remove("hidden");
-  el.textContent = message;
-  document.getElementById("exportProgress").style.width = percent + "%";
-}
-
-
-function clearMediaAssets() {
-  sceneAssets.forEach(item => {
-    if (item && item.url) URL.revokeObjectURL(item.url);
-  });
-
-  sceneAudioFiles.forEach(item => {
-    if (item && item.url) URL.revokeObjectURL(item.url);
-  });
-
-  sceneAssets = [];
-  sceneAudioFiles = [];
-}
-
-
-function cleanJSON(raw) {
-  if (typeof raw === "object" && raw !== null) return raw;
-
-  let text = String(raw || "").trim();
-  text = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-
-  try {
-    return JSON.parse(text);
-  } catch (e) {}
-
-  const start = text.indexOf("{");
-  const end = text.lastIndexOf("}");
-
-  if (start !== -1 && end > start) {
-    return JSON.parse(text.slice(start, end + 1));
-  }
-
-  throw new Error("Format jawaban AI tidak terbaca sebagai JSON.");
-}
-
-
-function getAIContent(data) {
-  if (data.choices && data.choices[0] && data.choices[0].message) {
-    return data.choices[0].message.content;
-  }
-
-  return data.content || data.response || data.text || data.output || data.result;
-}
-
-
-async function generateContent() {
-  const topic = document.getElementById("topic").value.trim();
-
-  if (!topic) {
-    alert("Masukkan topik konten terlebih dahulu.");
-    return;
-  }
-
-  const btn = document.getElementById("generateBtn");
-  btn.disabled = true;
-
-  document.getElementById("resultsPanel").classList.add("hidden");
-  document.getElementById("editorPanel").classList.add("hidden");
-
-  clearMediaAssets();
-
-  const duration = Number(document.getElementById("duration").value);
-  const sceneCount = duration / 13;
-
-  const prompt = `
-Bertindaklah sebagai penulis naskah profesional dan sutradara motion graphics 2D.
-
-Buat paket konten video YouTube biasa, bukan YouTube Shorts.
-
-INFORMASI KONTEN:
+async function generateContent(){
+ const topic=document.getElementById("topic").value.trim();
+ if(!topic){alert("Masukkan topik konten terlebih dahulu.");return}
+ const btn=document.getElementById("generateBtn");btn.disabled=true;
+ document.getElementById("resultsPanel").classList.add("hidden");document.getElementById("editorPanel").classList.add("hidden");clearMediaAssets();
+ const duration=Number(document.getElementById("duration").value),sceneCount=duration/13;
+ const prompt=`Bertindaklah sebagai penulis naskah profesional dan sutradara motion graphics 2D.
 Topik: ${topic}
 Kategori: ${document.getElementById("category").value}
 Bahasa: ${document.getElementById("language").value}
-Platform: YouTube video biasa
-Durasi total: ${duration} detik
-Jumlah scene: ${sceneCount}
-Durasi setiap scene: TEPAT 13 detik
-Jumlah ide judul: ${document.getElementById("titleCount").value}
+Platform: YouTube video biasa, bukan Shorts.
+Durasi total: ${duration} detik.
+Jumlah scene: ${sceneCount}. Setiap scene tepat 13 detik.
+Jumlah judul: ${document.getElementById("titleCount").value}
 Gaya visual: ${document.getElementById("visualStyle").value}
-Catatan tambahan: ${document.getElementById("notes").value}
-
-FORMAT VIDEO:
-- Horizontal 16:9.
-- Resolusi 1920 x 1080.
-- Gaya 2D Motion Graphics.
-- Bukan format vertikal.
-- Komposisi visual harus cocok untuk layar YouTube horizontal.
-
-TUGAS:
-1. Buat ide judul yang menarik dan berpotensi menarik perhatian penonton.
-2. Jangan mengklaim melakukan analisis tren real-time atau menggunakan data view aktual.
-3. Buat naskah utama yang runtut dan menarik.
-4. Pecah naskah menjadi ${sceneCount} scene.
-5. Setiap scene harus memiliki narasi yang sesuai untuk audio sekitar 13 detik.
-6. Buat visual prompt yang spesifik untuk gambar atau video 2D motion graphics horizontal.
-7. Buat animation prompt yang menjelaskan gerakan objek, transisi, kamera, dan elemen grafis.
-8. Hindari teks acak atau tulisan yang tidak diperlukan di dalam visual.
-
-Keluarkan HANYA JSON valid dengan struktur:
-
-{
-  "titles": ["judul 1", "judul 2"],
-  "selected_title": "judul terbaik",
-  "main_script": "ringkasan naskah utama",
-  "scenes": [
-    {
-      "scene": 1,
-      "duration": 13,
-      "narration": "narasi scene",
-      "visual_prompt": "prompt visual",
-      "animation_prompt": "arahan animasi"
-    }
-  ]
+Catatan: ${document.getElementById("notes").value}
+Format video horizontal 16:9, resolusi 1920x1080, 2D Motion Graphics.
+Buat judul menarik, naskah utama, lalu pecah menjadi tepat ${sceneCount} scene.
+Setiap scene harus memiliki narasi untuk sekitar 13 detik, visual_prompt yang spesifik untuk gambar/video 2D horizontal, dan animation_prompt yang menjelaskan gerakan, transisi, kamera, serta elemen grafis.
+Jangan mengklaim memiliki data tren real-time atau view aktual.
+Keluarkan HANYA JSON valid:
+{"titles":["judul 1","judul 2"],"selected_title":"judul terbaik","main_script":"naskah utama","scenes":[{"scene":1,"duration":13,"narration":"narasi","visual_prompt":"prompt visual","animation_prompt":"arahan animasi"}]}
+Pastikan jumlah scene tepat ${sceneCount} dan durasi setiap scene tepat 13 detik.`;
+ setGenerateStatus("Menghubungi AI dan menyusun konsep...",10);
+ let timeout;
+ try{
+  const controller=new AbortController();timeout=setTimeout(()=>controller.abort(),65000);
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:prompt}]}),signal:controller.signal});
+  clearTimeout(timeout);setGenerateStatus("Memproses hasil AI...",75);
+  const data=await response.json();if(!response.ok)throw new Error(data.error||data.message||"Permintaan AI gagal.");
+  const raw=getAIContent(data);if(!raw)throw new Error("AI tidak mengirimkan isi konten.");
+  generatedData=cleanJSON(raw);
+  if(!Array.isArray(generatedData.scenes)||!generatedData.scenes.length)throw new Error("Data scene tidak ditemukan.");
+  generatedData.scenes=generatedData.scenes.slice(0,sceneCount).map((s,i)=>({...s,scene:i+1,duration:13}));
+  while(generatedData.scenes.length<sceneCount)generatedData.scenes.push({scene:generatedData.scenes.length+1,duration:13,narration:"Narasi belum tersedia.",visual_prompt:"2D motion graphics horizontal sesuai topik.",animation_prompt:"Animasi transisi halus."});
+  setGenerateStatus("Konten berhasil dibuat.",100);displayResults();buildEditor();
+ }catch(e){console.error(e);setGenerateStatus(e.name==="AbortError"?"Permintaan melewati batas waktu. Silakan coba lagi.":"Gagal membuat konten: "+e.message,0)}
+ finally{clearTimeout(timeout);btn.disabled=false}
 }
 
-Pastikan jumlah scene tepat ${sceneCount}.
-Durasi setiap scene harus tepat 13 detik.
-Jangan gunakan markdown atau teks di luar JSON.
-`;
+function displayResults(){
+ document.getElementById("resultsPanel").classList.remove("hidden");
+ const titles=generatedData.titles||generatedData.title_ideas||[],box=document.getElementById("titles");box.innerHTML="";
+ titles.forEach((title,i)=>{const d=document.createElement("div");d.className="result-title";d.textContent=(i+1)+". "+title;d.style.cursor="pointer";d.onclick=()=>document.getElementById("chosenTitle").value=title;box.appendChild(d)});
+ document.getElementById("chosenTitle").value=generatedData.selected_title||titles[0]||"Motion Graphics Video";
+ document.getElementById("mainScript").value=generatedData.main_script||generatedData.script||"";
+}
 
-  setGenerateStatus("Menghubungi AI dan menyusun konsep konten...", 10);
+function buildEditor(){
+ const scenes=generatedData.scenes;textContainer.innerHTML="";visualContainer.innerHTML="";audioContainer.innerHTML="";
+ sceneAssets=scenes.map(()=>null);sceneAudioFiles=scenes.map(()=>null);
+ const textContainer=document.getElementById("sceneTexts"),visualContainer=document.getElementById("sceneVisuals"),audioContainer=document.getElementById("sceneAudios");
+ scenes.forEach((scene,i)=>{
+  const n=i+1;
+  const tc=document.createElement("div");tc.className="scene-card";
+  tc.innerHTML=`<div class="scene-number">SCENE ${n} • 13 DETIK</div><label>Narasi</label><textarea id="narration${i}"></textarea><label>Visual Prompt</label><textarea class="prompt" id="visualPrompt${i}"></textarea><label>Animation Prompt</label><textarea class="prompt" id="animationPrompt${i}"></textarea>`;
+  textContainer.appendChild(tc);
+  document.getElementById("narration"+i).value=scene.narration||"";
+  document.getElementById("visualPrompt"+i).value=scene.visual_prompt||"";
+  document.getElementById("animationPrompt"+i).value=scene.animation_prompt||"";
+  const vc=document.createElement("div");vc.className="scene-card";
+  vc.innerHTML=`<div class="scene-number">VISUAL SCENE ${n}</div><div class="upload-box"><label>Unggah gambar atau video</label><input type="file" accept="image/*,video/*" onchange="handleSceneVisual(${i},this)"><div id="visualInfo${i}" class="file-name">Belum ada visual.</div><div id="visualPreview${i}"></div></div>`;
+  visualContainer.appendChild(vc);
+  const ac=document.createElement("div");ac.className="scene-card";
+  ac.innerHTML=`<div class="scene-number">AUDIO NARATOR SCENE ${n}</div><div class="upload-box"><label>Unggah audio narator scene ${n}</label><input type="file" accept="audio/*" onchange="handleSceneAudio(${i},this)"><div id="audioInfo${i}" class="file-name">Belum ada audio.</div><div id="audioPreview${i}"></div></div><div class="muted">Audio ini hanya untuk scene ${n}, maksimal 13 detik saat penggabungan.</div>`;
+  audioContainer.appendChild(ac);
+ });
+ document.getElementById("editorPanel").classList.remove("hidden");
+}
 
-  let timeout;
+function handleSceneVisual(i,input){
+ const file=input.files?.[0];if(!file)return;
+ if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){alert("File harus berupa gambar atau video.");input.value="";return}
+ if(sceneAssets[i]?.url)URL.revokeObjectURL(sceneAssets[i].url);
+ const url=URL.createObjectURL(file);sceneAssets[i]={file,url,type:file.type,name:file.name};
+ document.getElementById("visualInfo"+i).textContent=file.name;
+ const p=document.getElementById("visualPreview"+i);p.innerHTML="";
+ if(file.type.startsWith("image/")){const img=document.createElement("img");img.src=url;img.className="preview";p.appendChild(img)}
+ else{const v=document.createElement("video");v.src=url;v.controls=true;v.className="preview";p.appendChild(v)}
+}
+function handleSceneAudio(i,input){
+ const file=input.files?.[0];if(!file)return;
+ if(!file.type.startsWith("audio/")){alert("File harus berupa audio.");input.value="";return}
+ if(sceneAudioFiles[i]?.url)URL.revokeObjectURL(sceneAudioFiles[i].url);
+ const url=URL.createObjectURL(file);sceneAudioFiles[i]={file,url,name:file.name};
+ document.getElementById("audioInfo"+i).textContent=file.name;
+ const p=document.getElementById("audioPreview"+i);p.innerHTML="";
+ const a=document.createElement("audio");a.controls=true;a.src=url;p.appendChild(a);
+}
+function getSceneNarration(i){return document.getElementById("narration"+i)?.value||""}
+function getSceneVisualPrompt(i){return document.getElementById("visualPrompt"+i)?.value||""}
+function getSceneAnimationPrompt(i){return document.getElementById("animationPrompt"+i)?.value||""}
 
-  try {
-    const controller = new AbortController();
-    timeout = setTimeout(() => controller.abort(), 65000);
-
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        messages: [{role: "user", content: prompt}]
-      }),
-      signal: controller.signal
-    });
-
-    clearTimeout(timeout);
-
-    setGenerateStatus("Menerima dan memproses hasil AI...", 75);
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || data.message || "Permintaan AI gagal.");
-    }
-
-    const raw = getAIContent(data);
-
-    if (!raw) {
-      throw new Error("AI tidak mengirimkan isi konten.");
-    }
-
-    generatedData = cleanJSON(raw);
-
-    if (!Array.isArray(generatedData.scenes) || generatedData.scenes.length === 0) {
-      throw new Error("Data scene tidak ditemukan pada hasil AI.");
-    }
-
-    generatedData.scenes = generatedData.scenes.slice(0, sceneCount).map((scene, i) => ({
-      ...scene,
-      scene: i + 1,
-      duration: 13
-    }));
-
-    while (generatedData.scenes.length < sceneCount) {
-      generatedData.scenes.push({
-        scene: generatedData.scenes.length + 1,
-        duration: 13,
-        narration: "Narasi untuk scene ini belum tersedia.",
-        visual_prompt: "2D motion graphics horizontal sesuai topik video.",
-        animation_prompt: "Animasi transisi yang halus."
-      });
-    }
-
-    setGenerateStatus("Konten berhasil dibuat.", 100);
-
-    displayResults();
-    buildEditor();
-
-  } catch (error) {
-    console.error(error);
-
-    if (error.name === "AbortError") {
-      setGenerateStatus("Permintaan melewati batas waktu. Silakan coba lagi.", 0);
-    } else {
-      setGenerateStatus("Gagal membuat konten: " + error.message, 0);
-    }
-
-  } finally {
-    clearTimeout(timeout);
-    btn.disabled = false;
+function loadVisualAsset(asset){
+ return new Promise((resolve,reject)=>{
+  if(asset.type.startsWith("image/")){
+   const img=new Image();img.onload=()=>resolve({type:"image",element:img});img.onerror=()=>reject(new Error("Gagal membaca gambar "+asset.name));img.src=asset.url;
+  }else{
+   const v=document.createElement("video");v.src=asset.url;v.muted=true;v.playsInline=true;v.preload="auto";v.onloadeddata=()=>resolve({type:"video",element:v});v.onerror=()=>reject(new Error("Gagal membaca video "+asset.name));v.load();
   }
+ });
+}
+function drawCover(ctx,source,w,h){
+ const sw=source.videoWidth||source.naturalWidth||source.width,sh=source.videoHeight||source.naturalHeight||source.height;if(!sw||!sh)return;
+ const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;ctx.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);
+}
+function drawPlaceholder(ctx,w,h,i){
+ ctx.fillStyle="#101b30";ctx.fillRect(0,0,w,h);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 46px Arial";ctx.fillText("SCENE "+(i+1),w/2,h/2);ctx.font="24px Arial";ctx.fillStyle="#9fb4d4";ctx.fillText("Motion Graphics AI Studio",w/2,h/2+45);
+}
+async function decodeSceneAudios(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error("Browser tidak mendukung pemrosesan audio.");
+ const ac=new AC();await ac.resume();const destination=ac.createMediaStreamDestination(),buffers=[];
+ for(let i=0;i<sceneAudioFiles.length;i++){
+  setExportStatus("Memproses audio scene "+(i+1)+" dari "+sceneAudioFiles.length+"...",5+Math.round(i/sceneAudioFiles.length*15));
+  buffers.push(await ac.decodeAudioData(await sceneAudioFiles[i].file.arrayBuffer()));
+ }
+ return{audioContext:ac,destination,buffers};
 }
 
-
-function displayResults() {
-  const panel = document.getElementById("resultsPanel");
-  panel.classList.remove("hidden");
-
-  const titles = generatedData.titles || generatedData.title_ideas || [];
-
-  document.getElementById("titles").innerHTML = "";
-
-  titles.forEach((title, i) => {
-    const div = document.createElement("div");
-    div.className = "result-title";
-    div.textContent = (i + 1) + ". " + title;
-    div.style.cursor = "pointer";
-
-    div.onclick = () => {
-      document.getElementById("chosenTitle").value = title;
-    };
-
-    document.getElementById("titles").appendChild(div);
+/* FFmpeg SINGLE-THREAD: tidak membutuhkan SharedArrayBuffer */
+async function getFFmpeg(){
+ if(ffmpegInstance&&ffmpegInstance.isLoaded())return ffmpegInstance;
+ if(ffmpegLoading)return ffmpegLoading;
+ ffmpegLoading=(async()=>{
+  if(!window.FFmpeg||!window.FFmpeg.createFFmpeg)throw new Error("Library FFmpeg tidak berhasil dimuat. Periksa internet dan muat ulang halaman.");
+  setExportStatus("Memuat mesin konversi MP4 single-thread. Tunggu unduhan pertama selesai...",88);
+  const ffmpeg=window.FFmpeg.createFFmpeg({
+   log:false,
+   corePath:"https://unpkg.com/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js"
   });
-
-  document.getElementById("chosenTitle").value =
-    generatedData.selected_title || titles[0] || "Motion Graphics Video";
-
-  document.getElementById("mainScript").value =
-    generatedData.main_script || generatedData.script || "";
+  await ffmpeg.load();
+  ffmpegInstance=ffmpeg;
+  return ffmpeg;
+ })();
+ try{return await ffmpegLoading}finally{ffmpegLoading=null}
 }
 
-
-function buildEditor() {
-  const scenes = generatedData.scenes;
-
-  sceneAssets = scenes.map(() => null);
-  sceneAudioFiles = scenes.map(() => null);
-
-  const textContainer = document.getElementById("sceneTexts");
-  const visualContainer = document.getElementById("sceneVisuals");
-  const audioContainer = document.getElementById("sceneAudios");
-
-  textContainer.innerHTML = "";
-  visualContainer.innerHTML = "";
-  audioContainer.innerHTML = "";
-
-  scenes.forEach((scene, i) => {
-    const number = i + 1;
-
-    const textCard = document.createElement("div");
-    textCard.className = "scene-card";
-
-    textCard.innerHTML = `
-      <div class="scene-number">SCENE ${number} • 13 DETIK</div>
-      <label>Narasi</label>
-      <textarea id="narration${i}"></textarea>
-      <label>Visual Prompt</label>
-      <textarea class="prompt" id="visualPrompt${i}"></textarea>
-      <label>Animation Prompt</label>
-      <textarea class="prompt" id="animationPrompt${i}"></textarea>
-    `;
-
-    textContainer.appendChild(textCard);
-
-    document.getElementById("narration" + i).value = scene.narration || "";
-    document.getElementById("visualPrompt" + i).value = scene.visual_prompt || "";
-    document.getElementById("animationPrompt" + i).value = scene.animation_prompt || "";
-
-    const visualCard = document.createElement("div");
-    visualCard.className = "scene-card";
-
-    visualCard.innerHTML = `
-      <div class="scene-number">VISUAL SCENE ${number}</div>
-      <div class="upload-box">
-        <label>Unggah gambar atau video</label>
-        <input type="file" accept="image/*,video/*" onchange="handleSceneVisual(${i},this)">
-        <div id="visualInfo${i}" class="file-name">Belum ada visual.</div>
-        <div id="visualPreview${i}"></div>
-      </div>
-    `;
-
-    visualContainer.appendChild(visualCard);
-
-    const audioCard = document.createElement("div");
-    audioCard.className = "scene-card";
-
-    audioCard.innerHTML = `
-      <div class="scene-number">AUDIO NARATOR SCENE ${number}</div>
-      <div class="upload-box">
-        <label>Unggah audio narator scene ${number}</label>
-        <input type="file" accept="audio/*" onchange="handleSceneAudio(${i},this)">
-        <div id="audioInfo${i}" class="file-name">Belum ada audio.</div>
-        <div id="audioPreview${i}"></div>
-      </div>
-      <div class="muted">
-        Audio ini digunakan untuk scene ${number} saja.
-        Maksimal pemutaran 13 detik saat video digabungkan.
-      </div>
-    `;
-
-    audioContainer.appendChild(audioCard);
-  });
-
-  document.getElementById("editorPanel").classList.remove("hidden");
+async function convertWebMtoMP4(blob,withAudio){
+ const ffmpeg=await getFFmpeg();
+ setExportStatus("Menyiapkan file untuk konversi MP4...",90);
+ try{ffmpeg.FS("unlink","input.webm")}catch(e){}
+ try{ffmpeg.FS("unlink","output.mp4")}catch(e){}
+ ffmpeg.FS("writeFile","input.webm",new Uint8Array(await blob.arrayBuffer()));
+ setExportStatus("Mengonversi video menjadi MP4 Full HD. Mohon tunggu...",93);
+ const args=["-i","input.webm","-c:v","libx264","-preset","ultrafast","-crf","23","-pix_fmt","yuv420p"];
+ if(withAudio)args.push("-c:a","aac","-b:a","192k");
+ args.push("-movflags","+faststart","output.mp4");
+ await ffmpeg.run(...args);
+ const data=ffmpeg.FS("readFile","output.mp4");
+ if(!data?.length)throw new Error("File MP4 tidak berhasil dibuat.");
+ const result=new Blob([data],{type:"video/mp4"});
+ try{ffmpeg.FS("unlink","input.webm");ffmpeg.FS("unlink","output.mp4")}catch(e){}
+ return result;
 }
 
-
-function handleSceneVisual(index, input) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-
-  if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) {
-    alert("File harus berupa gambar atau video.");
-    input.value = "";
-    return;
+async function exportFinalVideo(withNarration){
+ if(exportBusy)return;
+ if(!generatedData?.scenes?.length){alert("Buat konten terlebih dahulu.");return}
+ const count=generatedData.scenes.length;
+ for(let i=0;i<count;i++){if(!sceneAssets[i]){alert("Visual untuk Scene "+(i+1)+" belum diunggah.");return}}
+ if(withNarration){for(let i=0;i<count;i++){if(!sceneAudioFiles[i]){alert("Audio narator untuk Scene "+(i+1)+" belum diunggah.");return}}}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){alert("Gunakan Chrome atau Edge versi terbaru untuk menggabungkan video.");return}
+ exportBusy=true;
+ const b1=document.getElementById("videoOnlyBtn"),b2=document.getElementById("videoAudioBtn");b1.disabled=true;b2.disabled=true;document.getElementById("downloadLink").classList.add("hidden");
+ let audioContext=null,stream=null,raf=null,recorder=null,loaded=[];
+ try{
+  setExportStatus("Mempersiapkan visual scene...",2);
+  for(let i=0;i<count;i++)loaded.push(await loadVisualAsset(sceneAssets[i]));
+  let audioData=null;if(withNarration){audioData=await decodeSceneAudios();audioContext=audioData.audioContext}
+  const canvas=document.createElement("canvas");canvas.width=1920;canvas.height=1080;
+  const ctx=canvas.getContext("2d",{alpha:false});if(!ctx)throw new Error("Gagal membuat kanvas video.");
+  stream=canvas.captureStream(30);
+  if(withNarration&&audioData)audioData.destination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+  const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||"";
+  recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+  const chunks=[];recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
+  const stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=()=>reject(new Error("Terjadi kesalahan saat merekam video."))});
+  const total=count*13,start=performance.now();
+  if(withNarration&&audioData){
+   const audioStart=audioContext.currentTime+0.25;
+   audioData.buffers.forEach((buffer,i)=>{
+    const source=audioContext.createBufferSource();source.buffer=buffer;source.connect(audioData.destination);
+    source.start(audioStart+i*13,0,Math.min(13,buffer.duration));
+   });
   }
-
-  if (sceneAssets[index] && sceneAssets[index].url) {
-    URL.revokeObjectURL(sceneAssets[index].url);
+  recorder.start(250);
+  setExportStatus("Menggabungkan visual video...",25);
+  function frame(){
+   const elapsed=(performance.now()-start)/1000,index=Math.min(Math.floor(elapsed/13),count-1),local=elapsed-index*13,asset=loaded[index];
+   ctx.fillStyle="#050a12";ctx.fillRect(0,0,canvas.width,canvas.height);
+   if(asset.type==="image")drawCover(ctx,asset.element,canvas.width,canvas.height);
+   else{
+    const v=asset.element;
+    if(v.readyState>=2){
+     if(Number.isFinite(v.duration)&&v.duration>0){
+      const target=local%v.duration;
+      if(Math.abs(v.currentTime-target)>0.35){try{v.currentTime=target}catch(e){}}
+      if(v.paused)v.play().catch(()=>{});
+     }
+     drawCover(ctx,v,canvas.width,canvas.height);
+    }else drawPlaceholder(ctx,canvas.width,canvas.height,index);
+   }
+   if(elapsed<total){
+    setExportStatus("Merekam video... Scene "+(index+1)+" dari "+count+"\nWaktu: "+Math.min(Math.floor(elapsed),total)+" / "+total+" detik",25+Math.round(elapsed/total*65));
+    raf=requestAnimationFrame(frame);
+   }else{
+    if(raf)cancelAnimationFrame(raf);
+    loaded.forEach(x=>{if(x.type==="video")x.element.pause()});
+    if(recorder.state!=="inactive")recorder.stop();
+   }
   }
-
-  const url = URL.createObjectURL(file);
-
-  sceneAssets[index] = {
-    file,
-    url,
-    type: file.type,
-    name: file.name
-  };
-
-  document.getElementById("visualInfo" + index).textContent = file.name;
-
-  const preview = document.getElementById("visualPreview" + index);
-  preview.innerHTML = "";
-
-  if (file.type.startsWith("image/")) {
-    const img = document.createElement("img");
-    img.src = url;
-    img.className = "preview";
-    preview.appendChild(img);
-  } else {
-    const video = document.createElement("video");
-    video.src = url;
-    video.controls = true;
-    video.className = "preview";
-    preview.appendChild(video);
-  }
+  frame();await stopped;
+  stream.getTracks().forEach(t=>t.stop());stream=null;
+  const webm=new Blob(chunks,{type:"video/webm"});if(!webm.size)throw new Error("Hasil rekaman kosong.");
+  const mp4=await convertWebMtoMP4(webm,withNarration);
+  if(previousExportUrl)URL.revokeObjectURL(previousExportUrl);
+  previousExportUrl=URL.createObjectURL(mp4);
+  const link=document.getElementById("downloadLink");link.href=previousExportUrl;
+  link.download=withNarration?"motion-graphics-video-dengan-narator.mp4":"motion-graphics-video-tanpa-narator.mp4";
+  link.textContent="UNDUH VIDEO MP4 HASIL GABUNGAN";link.classList.remove("hidden");
+  setExportStatus("Berhasil! Video MP4 selesai dibuat.\nDurasi: "+total+" detik\nResolusi: 1920 × 1080\nRasio: 16:9 horizontal\nFormat: MP4 (H.264)\nAudio narator: "+(withNarration?"Disertakan per scene":"Tidak disertakan")+"\nUkuran file: "+(mp4.size/1048576).toFixed(2)+" MB\nKlik tautan di bawah untuk mengunduh.",100);
+ }catch(e){console.error(e);setExportStatus("Gagal menggabungkan video: "+e.message+"\nSilakan coba lagi. Jika gagal, muat ulang halaman.",0)}
+ finally{
+  if(raf)cancelAnimationFrame(raf);
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  loaded.forEach(x=>{if(x.type==="video"){try{x.element.pause();x.element.removeAttribute("src");x.element.load()}catch(e){}}});
+  if(audioContext){try{await audioContext.close()}catch(e){}}
+  exportBusy=false;b1.disabled=false;b2.disabled=false;
+ }
 }
 
-
-function handleSceneAudio(index, input) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-
-  if (!file.type.startsWith("audio/")) {
-    alert("File harus berupa audio, misalnya MP3, WAV, atau M4A.");
-    input.value = "";
-    return;
-  }
-
-  if (sceneAudioFiles[index] && sceneAudioFiles[index].url) {
-    URL.revokeObjectURL(sceneAudioFiles[index].url);
-  }
-
-  const url = URL.createObjectURL(file);
-
-  sceneAudioFiles[index] = {
-    file,
-    url,
-    name: file.name
-  };
-
-  document.getElementById("audioInfo" + index).textContent = file.name;
-
-  const preview = document.getElementById("audioPreview" + index);
-  preview.innerHTML = "";
-
-  const audio = document.createElement("audio");
-  audio.controls = true;
-  audio.src = url;
-
-  preview.appendChild(audio);
+function downloadFile(content,name,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
-
-function getSceneNarration(index) {
-  const el = document.getElementById("narration" + index);
-  return el ? el.value : "";
+function downloadText(){
+ if(!generatedData)return;
+ let t="JUDUL: "+document.getElementById("chosenTitle").value+"\n\nNASKAH UTAMA\n"+document.getElementById("mainScript").value+"\n\n";
+ generatedData.scenes.forEach((s,i)=>{t+="SCENE "+(i+1)+" (13 DETIK)\nNARASI:\n"+getSceneNarration(i)+"\n\nVISUAL PROMPT:\n"+getSceneVisualPrompt(i)+"\n\nANIMATION PROMPT:\n"+getSceneAnimationPrompt(i)+"\n\n-------------------------\n\n"});
+ downloadFile(t,"motion-graphics-naskah.txt","text/plain");
 }
-
-
-function getSceneVisualPrompt(index) {
-  const el = document.getElementById("visualPrompt" + index);
-  return el ? el.value : "";
+function downloadJSON(){
+ if(!generatedData)return;
+ const output={...generatedData,selected_title:document.getElementById("chosenTitle").value,main_script:document.getElementById("mainScript").value,scenes:generatedData.scenes.map((s,i)=>({...s,duration:13,narration:getSceneNarration(i),visual_prompt:getSceneVisualPrompt(i),animation_prompt:getSceneAnimationPrompt(i)}))};
+ downloadFile(JSON.stringify(output,null,2),"motion-graphics-data.json","application/json");
 }
-
-
-function getSceneAnimationPrompt(index) {
-  const el = document.getElementById("animationPrompt" + index);
-  return el ? el.value : "";
-}
-
-
-function loadVisualAsset(asset) {
-  return new Promise((resolve, reject) => {
-    if (asset.type.startsWith("image/")) {
-      const img = new Image();
-
-      img.onload = () => resolve({
-        type: "image",
-        element: img
-      });
-
-      img.onerror = () => reject(
-        new Error("Gagal membaca gambar " + asset.name)
-      );
-
-      img.src = asset.url;
-
-    } else {
-      const video = document.createElement("video");
-
-      video.src = asset.url;
-      video.muted = true;
-      video.playsInline = true;
-      video.preload = "auto";
-
-      video.onloadeddata = () => resolve({
-        type: "video",
-        element: video
-      });
-
-      video.onerror = () => reject(
-        new Error("Gagal membaca video " + asset.name)
-      );
-
-      video.load();
-    }
-  });
-}
-
-
-function drawCover(ctx, source, width, height) {
-  const sw = source.videoWidth || source.naturalWidth || source.width;
-  const sh = source.videoHeight || source.naturalHeight || source.height;
-
-  if (!sw || !sh) return;
-
-  const scale = Math.max(width / sw, height / sh);
-  const dw = sw * scale;
-  const dh = sh * scale;
-  const dx = (width - dw) / 2;
-  const dy = (height - dh) / 2;
-
-  ctx.drawImage(source, dx, dy, dw, dh);
-}
-
-
-function drawPlaceholder(ctx, width, height, index) {
-  ctx.fillStyle = "#101b30";
-  ctx.fillRect(0, 0, width, height);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "center";
-  ctx.font = "bold 46px Arial";
-  ctx.fillText("SCENE " + (index + 1), width / 2, height / 2);
-
-  ctx.font = "24px Arial";
-  ctx.fillStyle = "#9fb4d4";
-  ctx.fillText("Motion Graphics AI Studio", width / 2, height / 2 + 45);
-}
-
-
-async function decodeSceneAudios() {
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-
-  if (!AudioContextClass) {
-    throw new Error("Browser tidak mendukung pemrosesan audio.");
-  }
-
-  const audioContext = new AudioContextClass();
-  await audioContext.resume();
-
-  const destination = audioContext.createMediaStreamDestination();
-  const buffers = [];
-
-  for (let i = 0; i < sceneAudioFiles.length; i++) {
-    setExportStatus(
-      "Memproses audio scene " + (i + 1) + " dari " + sceneAudioFiles.length + "...",
-      5 + Math.round((i / sceneAudioFiles.length) * 15)
-    );
-
-    const arrayBuffer = await sceneAudioFiles[i].file.arrayBuffer();
-    const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
-
-    buffers.push(audioBuffer);
-  }
-
-  return {
-    audioContext,
-    destination,
-    buffers
-  };
-}
-
-
-/*
-  MEMUAT FFmpeg SATU KALI.
-  FFmpeg berjalan di browser untuk mengonversi WebM sementara menjadi MP4.
-*/
-async function getFFmpeg() {
-  if (ffmpegInstance && ffmpegInstance.isLoaded()) {
-    return ffmpegInstance;
-  }
-
-  if (ffmpegLoading) {
-    return ffmpegLoading;
-  }
-
-  ffmpegLoading = (async () => {
-    if (!window.FFmpeg || !window.FFmpeg.createFFmpeg) {
-      throw new Error(
-        "Mesin FFmpeg belum berhasil dimuat. Periksa koneksi internet lalu muat ulang halaman."
-      );
-    }
-
-    setExportStatus(
-      "Mengunduh mesin konversi MP4 untuk pertama kali. Mohon tunggu...",
-      88
-    );
-
-    const ffmpeg = window.FFmpeg.createFFmpeg({
-      log: false,
-      corePath: "https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js"
-    });
-
-    await ffmpeg.load();
-
-    ffmpegInstance = ffmpeg;
-    return ffmpeg;
-  })();
-
-  try {
-    return await ffmpegLoading;
-  } finally {
-    ffmpegLoading = null;
-  }
-}
-
-
-/*
-  MENGUBAH REKAMAN WEBM MENJADI MP4.
-*/
-async function convertWebMtoMP4(webmBlob, withNarration) {
-  const ffmpeg = await getFFmpeg();
-
-  setExportStatus(
-    "Menyiapkan file untuk konversi MP4...",
-    90
-  );
-
-  try {
-    ffmpeg.FS("unlink", "input.webm");
-  } catch (e) {}
-
-  try {
-    ffmpeg.FS("unlink", "output.mp4");
-  } catch (e) {}
-
-  const inputData = new Uint8Array(await webmBlob.arrayBuffer());
-
-  ffmpeg.FS("writeFile", "input.webm", inputData);
-
-  setExportStatus(
-    "Mengonversi video menjadi MP4 Full HD. Proses ini mungkin membutuhkan waktu...",
-    93
-  );
-
-  const args = [
-    "-i", "input.webm",
-    "-c:v", "libx264",
-    "-preset", "ultrafast",
-    "-crf", "23",
-    "-pix_fmt", "yuv420p"
-  ];
-
-  if (withNarration) {
-    args.push(
-      "-c:a", "aac",
-      "-b:a", "192k"
-    );
-  }
-
-  args.push(
-    "-movflags", "+faststart",
-    "output.mp4"
-  );
-
-  await ffmpeg.run(...args);
-
-  const outputData = ffmpeg.FS("readFile", "output.mp4");
-
-  if (!outputData || outputData.length === 0) {
-    throw new Error("File MP4 tidak berhasil dibuat.");
-  }
-
-  const mp4Blob = new Blob(
-    [outputData],
-    {type: "video/mp4"}
-  );
-
-  try {
-    ffmpeg.FS("unlink", "input.webm");
-    ffmpeg.FS("unlink", "output.mp4");
-  } catch (e) {}
-
-  return mp4Blob;
-}
-
-
-async function exportFinalVideo(withNarration) {
-  if (exportBusy) return;
-
-  if (!generatedData || !generatedData.scenes.length) {
-    alert("Buat konten terlebih dahulu.");
-    return;
-  }
-
-  const totalScenes = generatedData.scenes.length;
-
-  for (let i = 0; i < totalScenes; i++) {
-    if (!sceneAssets[i]) {
-      alert("Visual untuk Scene " + (i + 1) + " belum diunggah.");
-      return;
-    }
-  }
-
-  if (withNarration) {
-    for (let i = 0; i < totalScenes; i++) {
-      if (!sceneAudioFiles[i]) {
-        alert("Audio narator untuk Scene " + (i + 1) + " belum diunggah.");
-        return;
-      }
-    }
-  }
-
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
-    alert(
-      "Browser ini belum mendukung penggabungan video. Gunakan Chrome atau Edge versi terbaru."
-    );
-    return;
-  }
-
-  exportBusy = true;
-
-  const btn1 = document.getElementById("videoOnlyBtn");
-  const btn2 = document.getElementById("videoAudioBtn");
-
-  btn1.disabled = true;
-  btn2.disabled = true;
-
-  document.getElementById("downloadLink").classList.add("hidden");
-
-  let audioContext = null;
-  let canvasStream = null;
-  let animationFrame = null;
-  let recorder = null;
-  let loadedAssets = [];
-
-  try {
-    setExportStatus("Mempersiapkan visual scene...", 2);
-
-    for (let i = 0; i < totalScenes; i++) {
-      const loaded = await loadVisualAsset(sceneAssets[i]);
-      loadedAssets.push(loaded);
-    }
-
-    let audioData = null;
-
-    if (withNarration) {
-      audioData = await decodeSceneAudios();
-      audioContext = audioData.audioContext;
-    }
-
-    /*
-      KANVAS FULL HD HORIZONTAL 16:9.
-    */
-    const canvas = document.createElement("canvas");
-    canvas.width = 1920;
-    canvas.height = 1080;
-
-    const ctx = canvas.getContext("2d", {
-      alpha: false
-    });
-
-    if (!ctx) {
-      throw new Error("Gagal membuat kanvas video.");
-    }
-
-    canvasStream = canvas.captureStream(30);
-
-    if (withNarration && audioData) {
-      audioData.destination.stream.getAudioTracks().forEach(track => {
-        canvasStream.addTrack(track);
-      });
-    }
-
-    const mimeTypes = [
-      "video/webm;codecs=vp9,opus",
-      "video/webm;codecs=vp8,opus",
-      "video/webm"
-    ];
-
-    const mimeType = mimeTypes.find(type =>
-      MediaRecorder.isTypeSupported(type)
-    ) || "";
-
-    recorder = new MediaRecorder(
-      canvasStream,
-      mimeType ? {mimeType} : undefined
-    );
-
-    const chunks = [];
-
-    recorder.ondataavailable = event => {
-      if (event.data && event.data.size > 0) {
-        chunks.push(event.data);
-      }
-    };
-
-    const stopped = new Promise((resolve, reject) => {
-      recorder.onstop = resolve;
-      recorder.onerror = () => {
-        reject(new Error("Terjadi kesalahan saat merekam video."));
-      };
-    });
-
-    const totalDuration = totalScenes * 13;
-    const startTime = performance.now();
-
-    /*
-      AUDIO NARATOR DIJADWALKAN PER SCENE.
-      Maksimal 13 detik untuk setiap audio.
-    */
-    if (withNarration && audioData) {
-      const audioStartTime = audioContext.currentTime + 0.25;
-
-      audioData.buffers.forEach((buffer, i) => {
-        const source = audioContext.createBufferSource();
-
-        source.buffer = buffer;
-        source.connect(audioData.destination);
-
-        const playDuration = Math.min(13, buffer.duration);
-
-        source.start(
-          audioStartTime + (i * 13),
-          0,
-          playDuration
-        );
-      });
-    }
-
-    recorder.start(250);
-
-    setExportStatus(
-      "Menggabungkan visual video...",
-      25
-    );
-
-    function renderFrame() {
-      const elapsed = (performance.now() - startTime) / 1000;
-
-      const sceneIndex = Math.min(
-        Math.floor(elapsed / 13),
-        totalScenes - 1
-      );
-
-      const localTime = elapsed - (sceneIndex * 13);
-      const asset = loadedAssets[sceneIndex];
-
-      ctx.fillStyle = "#050a12";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      if (asset.type === "image") {
-        drawCover(
-          ctx,
-          asset.element,
-          canvas.width,
-          canvas.height
-        );
-
-      } else {
-        const video = asset.element;
-
-        if (video.readyState >= 2) {
-          const duration = video.duration;
-
-          if (Number.isFinite(duration) && duration > 0) {
-            const target = localTime % duration;
-
-            if (Math.abs(video.currentTime - target) > 0.35) {
-              try {
-                video.currentTime = target;
-              } catch (e) {}
-            }
-
-            if (video.paused) {
-              video.play().catch(() => {});
-            }
-          }
-
-          drawCover(
-            ctx,
-            video,
-            canvas.width,
-            canvas.height
-          );
-
-        } else {
-          drawPlaceholder(
-            ctx,
-            canvas.width,
-            canvas.height,
-            sceneIndex
-          );
-        }
-      }
-
-      if (elapsed < totalDuration) {
-        const percent = 25 + Math.round(
-          (elapsed / totalDuration) * 65
-        );
-
-        setExportStatus(
-          "Merekam video... Scene " +
-          (sceneIndex + 1) +
-          " dari " + totalScenes +
-          "\nWaktu: " +
-          Math.min(Math.floor(elapsed), totalDuration) +
-          " / " + totalDuration + " detik",
-          percent
-        );
-
-        animationFrame = requestAnimationFrame(renderFrame);
-
-      } else {
-        if (animationFrame) {
-          cancelAnimationFrame(animationFrame);
-        }
-
-        loadedAssets.forEach(item => {
-          if (item.type === "video") {
-            item.element.pause();
-          }
-        });
-
-        if (recorder.state !== "inactive") {
-          recorder.stop();
-        }
-      }
-    }
-
-    renderFrame();
-
-    await stopped;
-
-    canvasStream.getTracks().forEach(track => track.stop());
-    canvasStream = null;
-
-    const webmBlob = new Blob(
-      chunks,
-      {type: "video/webm"}
-    );
-
-    if (!webmBlob.size) {
-      throw new Error("Hasil rekaman video kosong.");
-    }
-
-    /*
-      KONVERSI WEBM MENJADI MP4.
-    */
-    const mp4Blob = await convertWebMtoMP4(
-      webmBlob,
-      withNarration
-    );
-
-    if (previousExportUrl) {
-      URL.revokeObjectURL(previousExportUrl);
-    }
-
-    previousExportUrl = URL.createObjectURL(mp4Blob);
-
-    const link = document.getElementById("downloadLink");
-
-    link.href = previousExportUrl;
-
-    link.download = withNarration
-      ? "motion-graphics-video-dengan-narator.mp4"
-      : "motion-graphics-video-tanpa-narator.mp4";
-
-    link.textContent = "UNDUH VIDEO MP4 HASIL GABUNGAN";
-    link.classList.remove("hidden");
-
-    setExportStatus(
-      "Berhasil! Video MP4 selesai dibuat." +
-      "\nDurasi: " + totalDuration + " detik" +
-      "\nResolusi: 1920 × 1080" +
-      "\nRasio: 16:9 horizontal" +
-      "\nFormat: MP4 (H.264)" +
-      "\nAudio narator: " +
-      (withNarration ? "Disertakan per scene" : "Tidak disertakan") +
-      "\nUkuran file: " +
-      (mp4Blob.size / (1024 * 1024)).toFixed(2) + " MB" +
-      "\nKlik tautan di bawah untuk mengunduh video.",
-      100
-    );
-
-  } catch (error) {
-    console.error(error);
-
-    setExportStatus(
-      "Gagal menggabungkan video: " + error.message +
-      "\nSilakan coba lagi. Jika masalah berulang, muat ulang halaman.",
-      0
-    );
-
-  } finally {
-    if (animationFrame) {
-      cancelAnimationFrame(animationFrame);
-    }
-
-    if (canvasStream) {
-      canvasStream.getTracks().forEach(track => track.stop());
-    }
-
-    loadedAssets.forEach(item => {
-      if (item.type === "video") {
-        try {
-          item.element.pause();
-          item.element.removeAttribute("src");
-          item.element.load();
-        } catch (e) {}
-      }
-    });
-
-    if (audioContext) {
-      try {
-        await audioContext.close();
-      } catch (e) {}
-    }
-
-    exportBusy = false;
-    btn1.disabled = false;
-    btn2.disabled = false;
-  }
-}
-
-
-function downloadFile(content, filename, type) {
-  const blob = new Blob([content], {type});
-  const url = URL.createObjectURL(blob);
-
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-
-function downloadText() {
-  if (!generatedData) return;
-
-  let textContent =
-    "JUDUL: " +
-    document.getElementById("chosenTitle").value +
-    "\n\n";
-
-  textContent +=
-    "NASKAH UTAMA\n" +
-    document.getElementById("mainScript").value +
-    "\n\n";
-
-  generatedData.scenes.forEach((scene, i) => {
-    textContent += "SCENE " + (i + 1) + " (13 DETIK)\n";
-
-    textContent +=
-      "NARASI:\n" +
-      getSceneNarration(i) +
-      "\n\n";
-
-    textContent +=
-      "VISUAL PROMPT:\n" +
-      getSceneVisualPrompt(i) +
-      "\n\n";
-
-    textContent +=
-      "ANIMATION PROMPT:\n" +
-      getSceneAnimationPrompt(i) +
-      "\n\n";
-
-    textContent += "-------------------------\n\n";
-  });
-
-  downloadFile(
-    textContent,
-    "motion-graphics-naskah.txt",
-    "text/plain"
-  );
-}
-
-
-function downloadJSON() {
-  if (!generatedData) return;
-
-  const output = {
-    ...generatedData,
-
-    selected_title:
-      document.getElementById("chosenTitle").value,
-
-    main_script:
-      document.getElementById("mainScript").value,
-
-    scenes: generatedData.scenes.map((scene, i) => ({
-      ...scene,
-      duration: 13,
-      narration: getSceneNarration(i),
-      visual_prompt: getSceneVisualPrompt(i),
-      animation_prompt: getSceneAnimationPrompt(i)
-    }))
-  };
-
-  downloadFile(
-    JSON.stringify(output, null, 2),
-    "motion-graphics-data.json",
-    "application/json"
-  );
-}
-
 </script>
-
 </body>
 </html>
